@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LOVELACE · Pioneirismo acadêmico em robótica e ciência</title>
+<title>LOVELACE · Robótica humanoide a serviço da ciência</title>
 <meta name="description" content="Protótipo LOVELACE: astronomia, ciências da natureza, robótica com o AstroNAO, música com IA e preparação para a redação do ENEM.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -290,7 +290,7 @@ body.ruler-on #ruler{ display:block }
       <span class="l2" aria-hidden="true">L</span><span aria-hidden="true">A</span>
       <span class="c" aria-hidden="true">C</span><span class="e2" aria-hidden="true">E</span>
     </h1>
-    <p class="tagline">Pioneirismo acadêmico em robótica e ciência</p>
+    <p class="tagline">Robótica humanoide a serviço da ciência</p>
     <p class="meta">NAO v6 • CETEC • 2026</p>
     <div class="hero-cta">
       <a class="btn" href="#quiz">🚀 Começar missão com o AstroNAO</a>
@@ -404,12 +404,249 @@ body.ruler-on #ruler{ display:block }
 
 <footer>
   <p><strong>LOVELACE</strong> · NAO v6 · CETEC · 2026 - Idealizadores: Davyd Endhell (Endy) e Sophia Paiva (Sofi)<br>
-  Referência da NASA do projeto Lovelace: · <a href="https://www.nasa.gov/history/lovelaces-woman-in-space-program/" target="_blank" rel="noopener">Projeto Espacial</a></p>
+  Referência : Lovelace's Woman in Space Program · <a href="https://www.nasa.gov/history/lovelaces-woman-in-space-program/" target="_blank" rel="noopener">Projeto Espacial</a></p>
 </footer>
 
 <!-- ======= ÁREA DE IMPRESSÃO ======= -->
 <div id="printArea" aria-hidden="true"></div>
 
+<!-- ===================== INÍCIO DO BLOCO ===================== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+#recorte-social{
+  --brand:#5A14D0; --brand-2:#8b5cf6; --lav:#d6c4ff; --gold:#ffd682;
+  --ink:#f4f0ff; --muted:#c3b6ea; --card:rgba(255,255,255,.07); --line:rgba(214,196,255,.22);
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(56px,9vw,104px) clamp(18px,5vw,56px);
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink); line-height:1.55; box-sizing:border-box;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(139,92,246,.45), transparent 60%),
+    radial-gradient(700px 500px at 0% 100%, rgba(90,20,208,.55), transparent 60%),
+    linear-gradient(160deg,#12052f 0%,#21095a 55%,#2b0f70 100%);
+}
+#recorte-social *{box-sizing:border-box}
+#recorte-social .rs-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+
+/* anel de Saturno decorativo */
+#recorte-social .rs-ring{position:absolute;right:-90px;top:-40px;width:min(520px,70vw);opacity:.55;z-index:0;pointer-events:none}
+
+#recorte-social .rs-eyebrow{
+  font-weight:600;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--lav);margin:0 0 14px}
+#recorte-social h2{
+  font-family:'Bitter',Georgia,serif;font-weight:700;margin:0 0 16px;
+  font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.12;max-width:18ch}
+#recorte-social h2 em{font-style:normal;color:var(--gold)}
+#recorte-social .rs-lead{max-width:62ch;margin:0 0 36px;color:var(--muted);font-size:clamp(1rem,2.4vw,1.12rem)}
+
+/* números */
+#recorte-social .rs-stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:0 0 54px;padding:0;list-style:none}
+#recorte-social .rs-stat{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#recorte-social .rs-stat b{display:block;font-family:'Bitter',Georgia,serif;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.1;color:var(--gold)}
+#recorte-social .rs-stat span{display:block;margin-top:6px;font-size:.92rem}
+#recorte-social .rs-stat a{display:inline-block;margin-top:8px;font-size:.74rem;color:var(--lav);text-decoration:underline;text-underline-offset:3px}
+
+/* títulos de grupo */
+#recorte-social .rs-group{display:flex;align-items:center;gap:14px;margin:0 0 20px;
+  font-size:.82rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lav)}
+#recorte-social .rs-group::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* cartões */
+#recorte-social .rs-grid{display:grid;gap:18px;grid-template-columns:1fr;margin:0 0 46px}
+@media (min-width:760px){#recorte-social .rs-grid{grid-template-columns:repeat(2,1fr)}}
+#recorte-social .rs-card{
+  display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:24px;
+  background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+  border:1px solid var(--line);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+#recorte-social .rs-card:hover{transform:translateY(-4px);border-color:rgba(255,214,130,.55);box-shadow:0 18px 40px rgba(10,2,40,.45)}
+#recorte-social .rs-meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.76rem;color:var(--muted)}
+#recorte-social .rs-tag{background:var(--brand);color:#fff;font-weight:600;padding:4px 12px;border-radius:999px;letter-spacing:.03em}
+#recorte-social .rs-card h3{margin:0;font-family:'Bitter',Georgia,serif;font-size:1.18rem;line-height:1.3}
+#recorte-social .rs-card h3 a{color:inherit;text-decoration:none}
+#recorte-social .rs-card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+#recorte-social .rs-card p{margin:0;color:var(--muted);font-size:.95rem}
+#recorte-social .rs-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:6px}
+#recorte-social .rs-by{display:flex;align-items:center;gap:12px;font-size:.84rem}
+#recorte-social .rs-by small{display:block;color:var(--muted);font-size:.74rem}
+#recorte-social .rs-by strong{font-weight:600}
+/* avatar com anel de Saturno */
+#recorte-social .rs-avatar{position:relative;width:42px;height:42px;flex:none;border-radius:50%;
+  display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff;
+  background:linear-gradient(145deg,var(--brand-2),var(--brand))}
+#recorte-social .rs-avatar::after{content:"";position:absolute;left:-9px;right:-9px;top:50%;height:14px;margin-top:-7px;
+  border:2px solid var(--gold);border-radius:50%;transform:rotate(-18deg);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.95}
+#recorte-social .rs-link{
+  display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.85rem;color:#fff;text-decoration:none;
+  padding:9px 16px;border-radius:999px;background:var(--brand);border:1px solid rgba(255,255,255,.18);
+  transition:background .2s ease,transform .2s ease}
+#recorte-social .rs-link:hover{background:#6d28f0;transform:translateX(2px)}
+#recorte-social a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+
+#recorte-social .rs-note{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;max-width:80ch}
+#recorte-social .rs-ods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#recorte-social .rs-ods span{font-size:.76rem;font-weight:600;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px}
+
+@media (prefers-reduced-motion:reduce){
+  #recorte-social .rs-card,#recorte-social .rs-link{transition:none}
+  #recorte-social .rs-card:hover{transform:none}
+}
+</style>
+
+<section id="recorte-social" aria-labelledby="rs-titulo">
+  <svg class="rs-ring" viewBox="0 0 520 220" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="rs-g" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8b5cf6" stop-opacity=".1"/>
+        <stop offset=".5" stop-color="#d6c4ff"/>
+        <stop offset="1" stop-color="#ffd682" stop-opacity=".8"/>
+      </linearGradient>
+    </defs>
+    <g transform="rotate(-14 260 110)" fill="none" stroke="url(#rs-g)">
+      <ellipse cx="260" cy="110" rx="250" ry="62" stroke-width="10"/>
+      <ellipse cx="260" cy="110" rx="222" ry="52" stroke-width="4" opacity=".8"/>
+      <ellipse cx="260" cy="110" rx="196" ry="44" stroke-width="2" opacity=".6"/>
+    </g>
+  </svg>
+
+  <div class="rs-inner">
+    <p class="rs-eyebrow">Recorte social · Recife</p>
+    <h2 id="rs-titulo">Robótica que chega a <em>quem mais precisa</em></h2>
+    <p class="rs-lead">
+      O LOVELACE nasce dentro de uma rede pública que já ensina robótica há anos. A imprensa local registrou esse caminho,
+      e parte dessas histórias foi assinada por mulheres, a mesma força que inspira o programa que dá nome ao projeto.
+    </p>
+
+    <ul class="rs-stats" id="rs-stats"></ul>
+
+    <h3 class="rs-group" id="rs-g1">Reportagens assinadas por mulheres</h3>
+    <div class="rs-grid" id="rs-assinadas" aria-labelledby="rs-g1"></div>
+
+    <h3 class="rs-group" id="rs-g2">Mais cobertura local</h3>
+    <div class="rs-grid" id="rs-outras" aria-labelledby="rs-g2"></div>
+
+    <div class="rs-ods" aria-label="Objetivos de Desenvolvimento Sustentável">
+      <span>ODS 4 · Educação de qualidade</span>
+      <span>ODS 5 · Igualdade de gênero</span>
+      <span>ODS 10 · Redução das desigualdades</span>
+    </div>
+    <p class="rs-note">
+      Os resumos foram escritos pela equipe LOVELACE com nossas palavras. O texto completo, as imagens e os direitos
+      pertencem aos veículos e às autoras, e por isso cada cartão leva à matéria original.
+    </p>
+  </div>
+</section>
+
+<script>
+/* ---------------------------------------------------------------
+   PARA ADICIONAR OU TROCAR MATÉRIAS: edite só as listas abaixo.
+   - autora: nome de quem assina (deixe "" se a matéria for institucional)
+   - papel: ex. "Repórter da Agência Brasil"
+   Matérias com autora vão para "assinadas por mulheres"; as outras, para "mais cobertura".
+   --------------------------------------------------------------- */
+(function () {
+  var STATS = [
+    { n: "2014", t: "Recife cria por decreto o programa Robótica na Escola, com uma frente de humanoides.",
+      f: "Ciência & Educação (2023)", u: "https://doi.org/10.1590/1516-731320230005" },
+    { n: "1ª na América Latina", t: "a receber a nova geração do robô NAO, em 2019, na rede municipal.",
+      f: "Diario de Pernambuco", u: "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2019/03/rede-municipal-de-ensino-do-recife-ganha-novo-laboratorio-de-tecnologi.html" },
+    { n: "≈ 4 mil", t: "estudantes da rede esperados no Festival de Programação e Robótica 2026.",
+      f: "Folha de Pernambuco", u: "https://www.folhape.com.br/noticias/festival-de-robotica-reune-cerca-de-4-mil-estudantes-no-recife-expo/508405/" },
+    { n: "ODS 4 · 5 · 10", t: "eixos dos trabalhos apresentados no festival de 2026.",
+      f: "Folha de Pernambuco", u: "https://www.folhape.com.br/noticias/festival-de-robotica-reune-cerca-de-4-mil-estudantes-no-recife-expo/508405/" }
+  ];
+
+  var MATERIAS = [
+    { veiculo: "Agência Brasil", data: "16 nov 2026",
+      titulo: "Jovens com medida socioeducativa têm oficina de robótica no REC’n’Play",
+      resumo: "Jovens mulheres em medida socioeducativa constroem robôs e competem entre si em uma oficina do festival do Porto Digital e do Sebrae, fruto de um projeto com a CESAR School e a Funase.",
+      autora: "Elaine Patricia Cruz", papel: "Repórter da Agência Brasil",
+      url: "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-11/jovens-com-medida-socioeducativa-tem-oficina-de-robotica-no-recnplay" },
+
+    { veiculo: "Porto Digital", data: "31 ago 2026",
+      titulo: "Estudantes do Embarque Digital vencem hackathon durante Festival de Programação e Robótica",
+      resumo: "Bolsistas do Embarque Digital venceram o hackathon HackEdu do festival, depois de uma formação em robótica da Residência Tecnológica em parceria com o CETEC, da Prefeitura do Recife.",
+      autora: "Marjourie Corrêa", papel: "Porto Digital",
+      url: "https://jornaldigital.recife.br/2026/08/31/estudantes-do-embarque-digital-vencem-hackathon-durante-festival-de-programacao-e-robotica/" },
+
+    { veiculo: "Diario de Pernambuco", data: "13 mar 2019",
+      titulo: "Rede municipal de ensino do Recife ganha novo laboratório de tecnologia e inovação",
+      resumo: "A cidade foi a primeira da América Latina a receber a nova geração do NAO: dez robôs chegaram à rede junto com um laboratório de ciência e tecnologia em uma escola da Várzea.",
+      autora: "", papel: "",
+      url: "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2019/03/rede-municipal-de-ensino-do-recife-ganha-novo-laboratorio-de-tecnologi.html" },
+
+    { veiculo: "Folha de Pernambuco", data: "4 set 2024",
+      titulo: "Festival de Programação e Robótica do Recife: confira a programação do evento",
+      resumo: "O festival reuniu competições de robótica e um hackathon voltado a aplicações para o NAO, aberto a participantes do Embarque Digital e do Robótica na Escola.",
+      autora: "", papel: "",
+      url: "https://www.folhape.com.br/noticias/festival-de-programacao-e-robotica-do-recife/358615/" }
+  ];
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt) n.textContent = txt;
+    return n;
+  }
+  function iniciais(nome) {
+    var p = nome.trim().split(/\s+/);
+    return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  }
+  function link(href, cls, txt) {
+    var a = el("a", cls, txt);
+    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
+    return a;
+  }
+
+  var stats = document.getElementById("rs-stats");
+  STATS.forEach(function (s) {
+    var li = el("li", "rs-stat");
+    li.appendChild(el("b", "", s.n));
+    li.appendChild(el("span", "", s.t));
+    li.appendChild(link(s.u, "", "Fonte: " + s.f));
+    stats.appendChild(li);
+  });
+
+  function card(m) {
+    var c = el("article", "rs-card");
+    var meta = el("div", "rs-meta");
+    meta.appendChild(el("span", "rs-tag", m.veiculo));
+    meta.appendChild(el("time", "", m.data));
+    c.appendChild(meta);
+
+    var h = el("h3");
+    h.appendChild(link(m.url, "", m.titulo));
+    c.appendChild(h);
+    c.appendChild(el("p", "", m.resumo));
+
+    var foot = el("div", "rs-foot");
+    if (m.autora) {
+      var by = el("div", "rs-by");
+      by.appendChild(el("span", "rs-avatar", iniciais(m.autora)));
+      var info = el("div");
+      var s1 = el("small", "", "Assinada por");
+      info.appendChild(s1);
+      info.appendChild(el("strong", "", m.autora));
+      if (m.papel) info.appendChild(el("small", "", m.papel));
+      by.appendChild(info);
+      foot.appendChild(by);
+    } else {
+      foot.appendChild(el("span", "rs-meta", ""));
+    }
+    foot.appendChild(link(m.url, "rs-link", "Ler a matéria ↗"));
+    c.appendChild(foot);
+    return c;
+  }
+
+  var a = document.getElementById("rs-assinadas");
+  var o = document.getElementById("rs-outras");
+  MATERIAS.forEach(function (m) { (m.autora ? a : o).appendChild(card(m)); });
+})();
+</script>
+<!-- ====================== FIM DO BLOCO ====================== -->
 
 <!-- ======= ACESSIBILIDADES =========== -->
 
