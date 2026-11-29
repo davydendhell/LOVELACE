@@ -396,7 +396,7 @@ body.ruler-on #ruler{ display:block }
 <!-- ======= MÚSICA ======= -->
 <section class="block" id="musica" aria-labelledby="h-musica">
   <h2 id="h-musica">🎵 Estúdio de música com IA</h2>
-  <p class="lead">Transforme um conceito de astronomia em música para memorizar melhor. Gere o pedido (prompt), copie e abra o app de música com IA, ou envie direto por API se a equipe configurar um servidor.</p>
+  <p class="lead">Transforme um conceito de astronomia em música para memorizar melhor. Gere o pedido (prompt), copie e abra o app de música com IA.</p>
   <div class="music">
     <div class="card">
       <label for="mTema">Conceito de astronomia</label>
@@ -423,11 +423,9 @@ body.ruler-on #ruler{ display:block }
       <textarea id="mPrompt"></textarea>
       <div class="q-actions">
         <a class="btn" id="mAbrir" href="#" target="_blank" rel="noopener">🎧 Abrir app de música IA</a>
-        <button class="btn ghost" id="mApi" type="button">🔌 Enviar via API</button>
       </div>
       <p class="status" id="mStatus" role="status"></p>
       <audio id="mAudio" controls hidden></audio>
-      <p class="note">Segurança: nunca coloque chave de API dentro deste arquivo. Use um servidor seu (proxy) em <code>CONFIG.musica.apiUrl</code> que guarde a chave e devolva <code>{"audio_url": "..."}</code>.</p>
     </div>
   </div>
 </section>
