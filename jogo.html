@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LOVELACE · Missão Mercury 13 · 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=Poppins:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#02010a; --ink:#f3eeff; --lav:#e6dcff; --gold:#ffd84d;
+    --metal:#a0a5b5; --accent:#00ffcc; --danger:#ff3366;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { overflow:hidden; background:var(--bg); font-family:'Poppins', sans-serif; color:var(--ink); user-select:none; }
+  
+  /* Canvas 3D */
+  #gameCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+  /* Botão Voltar */
+  .btn-back {
+    position: absolute; top: 15px; left: 15px; z-index: 100;
+    background: rgba(0,0,0,0.6); color: var(--gold); text-decoration: none;
+    font-family: 'Share Tech Mono', monospace; font-size: 0.9rem;
+    padding: 8px 15px; border: 1px solid var(--gold); border-radius: 4px;
+    backdrop-filter: blur(10px); transition: all 0.3s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .btn-back:hover { background: var(--gold); color: #000; box-shadow: 0 0 15px rgba(255,216,77,0.6); }
+  @media (max-width: 600px) { .btn-back { font-size: 0.8rem; padding: 6px 10px; top: 10px; left: 10px; } }
+
+  /* HUD (Painel de Controle) */
+  #hud {
+    position:absolute; top:0; left:0; width:100%; padding:60px 25px 20px 25px;
+    display:flex; justify-content:space-between; align-items:flex-start;
+    pointer-events:none; z-index: 5; font-family:'Share Tech Mono', monospace;
+  }
+  .hud-panel { 
+    background: rgba(10, 15, 30, 0.7); border: 1px solid rgba(160,165,181,0.3); 
+    border-top: 2px solid var(--accent); border-radius: 8px; padding: 12px 20px; 
+    backdrop-filter: blur(8px); box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  }
+  .hud-label { font-size: 0.75rem; color: var(--accent); letter-spacing: 2px; margin-bottom: 4px; text-transform: uppercase; }
+  .hud-val { font-size: 1.6rem; color: #fff; font-weight: bold; }
+  
+  #pilotStatus { text-align: right; }
+  #pilotName { color: var(--gold); font-weight: bold; font-size: 1.1rem; margin-bottom: 5px; }
+  .shield-container { display: flex; gap: 6px; justify-content: flex-end; }
+  .shield-bar { width: 25px; height: 8px; background: #333; border-radius: 2px; transition: all 0.3s; }
+  .shield-bar.active { background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+
+  /* Banner de Nível */
+  #levelBanner {
+    position: absolute; top: 40%; left: 50%; transform: translate(-50%, -50%);
+    text-align: center; z-index: 15; pointer-events: none; opacity: 0;
+  }
+  #levelBanner.show { animation: pulseLevel 3s ease-out forwards; }
+  .lvl-title { font-family: 'Bree Serif', serif; font-size: 3.5rem; color: var(--gold); text-shadow: 0 0 30px rgba(255,216,77,0.8); text-transform: uppercase; }
+  .lvl-sub { font-family: 'Share Tech Mono', monospace; font-size: 1.2rem; color: #fff; letter-spacing: 2px; margin-top: 10px; }
+  
+  @keyframes pulseLevel {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    15% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+    85% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0; }
+  }
+
+  /* Diálogo Rádio */
+  #dialogueBox {
+    position:absolute; bottom:30px; left:50%; transform:translateX(-50%);
+    width:90%; max-width:850px; min-height:90px;
+    background: rgba(5,10,20,0.9); border-left: 4px solid var(--accent);
+    border-radius: 4px; padding:20px 25px; font-family:'Share Tech Mono', monospace; color:var(--accent);
+    display:none; pointer-events:none; z-index:10; backdrop-filter: blur(8px); 
+  }
+  #dialogueBox.active { display:block; animation: slideUp 0.4s ease-out; }
+  .speaker { 
+    position:absolute; top:-14px; left:20px; background:var(--accent); color:#000; font-weight:800; 
+    font-family:'Poppins', sans-serif; font-size:0.8rem; padding:4px 12px; border-radius:2px; 
+    text-transform:uppercase; letter-spacing:1.5px; 
+  }
+  #dialogueText { margin:0; line-height:1.6; font-size:1.15rem; }
+  .cursor { display:inline-block; width:8px; height:18px; background:var(--accent); animation:blink 1s infinite; margin-left:6px; vertical-align:middle;}
+
+  @keyframes slideUp { from { opacity:0; transform:translate(-50%, 20px); } to { opacity:1; transform:translate(-50%, 0); } }
+  @keyframes blink { 50% { opacity:0; } }
+
+  /* Menu Inicial */
+  #ui {
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    background: radial-gradient(circle at center, rgba(15,20,40,0.8) 0%, rgba(2,1,10,0.98) 100%);
+    backdrop-filter: blur(10px); text-align:center; padding:20px;
+    z-index:20; transition: opacity 0.5s; overflow-y: auto;
+  }
+  #ui.hidden { opacity: 0; pointer-events: none; }
+  
+  h1 { font-family:'Bree Serif', serif; color:var(--gold); font-size:clamp(2.5rem, 6vw, 4rem); margin:0 0 10px 0; text-transform:uppercase; letter-spacing:4px; text-shadow:0 0 30px rgba(255,216,77,0.6); }
+  .subtitle { color:var(--lav); font-size:clamp(1rem, 2vw, 1.2rem); margin:0 0 30px 0; max-width:650px; line-height: 1.5; }
+  
+  .char-select { display:flex; gap:15px; flex-wrap:wrap; justify-content:center; margin-bottom:40px; }
+  .char-btn {
+    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.1); border-radius:12px;
+    padding:20px; cursor:pointer; transition:all 0.3s;
+    display:flex; flex-direction:column; align-items:center; width: 160px;
+    position: relative; overflow: hidden;
+  }
+  .char-btn:hover { background:rgba(255,255,255,0.08); transform: translateY(-5px); border-color: rgba(255,255,255,0.3); }
+  .char-btn.selected { border-color:var(--gold); background:rgba(255,216,77,0.1); box-shadow:0 10px 30px rgba(255,216,77,0.15); }
+  .char-btn.selected .char-photo { border-color: var(--gold); box-shadow: 0 0 20px rgba(255,216,77,0.4); }
+  
+  .char-photo { 
+    width:80px; height:80px; border-radius:50%; margin-bottom:12px; border:3px solid #444; 
+    object-fit: cover; background: #222; transition: all 0.3s;
+  }
+  .char-btn span { font-weight:600; font-size:1rem; color: #fff; }
+  .char-btn small { font-size: 0.75rem; color: #aaa; margin-top: 4px; line-height: 1.2; }
+
+  .btn-start {
+    font-family:'Share Tech Mono', monospace; font-weight:800; font-size:1.3rem; letter-spacing:2px;
+    background:linear-gradient(135deg, var(--gold), #ffaa00); color:#000; border:none; padding:18px 50px; border-radius:6px;
+    cursor:pointer; box-shadow:0 10px 30px rgba(255,216,77,0.4); transition:all 0.2s; text-transform:uppercase;
+  }
+  .btn-start:hover { transform:translateY(-2px); box-shadow:0 15px 40px rgba(255,216,77,0.6); }
+</style>
+</head>
+<body>
+
+<a href="index.html" class="btn-back">← Voltar ao LOVELACE</a>
+<canvas id="gameCanvas"></canvas>
+
+<div id="hud">
+  <div class="hud-panel">
+    <div class="hud-label">Altitude</div>
+    <div class="hud-val" id="scoreText">0 <span style="font-size:1rem;color:#aaa;">km</span></div>
+    <div class="hud-label" style="margin-top:8px; color:#ffaa00;">Nível <span id="levelText">1</span></div>
+  </div>
+  <div class="hud-panel" id="pilotStatus">
+    <div class="hud-label">Status do Escudo</div>
+    <div id="pilotName">PILOTO</div>
+    <div class="shield-container">
+      <div class="shield-bar active"></div>
+      <div class="shield-bar active"></div>
+      <div class="shield-bar active"></div>
+    </div>
+  </div>
+</div>
+
+<div id="levelBanner">
+  <div class="lvl-title" id="lvlTitle">NÍVEL 1</div>
+  <div class="lvl-sub" id="lvlSub">ÓRBITA TERRESTRE</div>
+</div>
+
+<div id="dialogueBox">
+  <div class="speaker" id="speakerName">RÁDIO</div>
+  <p id="dialogueText"></p>
+</div>
+
+<div id="ui">
+  <h1>Missão Mercury 13</h1>
+  <p class="subtitle">Pilote a cápsula, desvie dos detritos e sobreviva aos 3 níveis da reentrada atmosférica.</p>
+  
+  <div class="char-select" id="charSelect">
+    <div class="char-btn selected" data-name="Jerrie Cobb" data-color="#3b82f6">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Jerrie_Cobb_1960.jpg/440px-Jerrie_Cobb_1960.jpg" onerror="this.style.display='none';" class="char-photo" alt="Jerrie Cobb">
+      <span>Jerrie Cobb</span>
+      <small>A primeira a passar</small>
+    </div>
+    <div class="char-btn" data-name="Wally Funk" data-color="#ec4899">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Wally_Funk_2021.jpg/440px-Wally_Funk_2021.jpg" onerror="this.style.display='none';" class="char-photo" alt="Wally Funk">
+      <span>Wally Funk</span>
+      <small>A mais jovem</small>
+    </div>
+    <div class="char-btn" data-name="Sally Ride" data-color="#10b981">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Sally_Ride_(1984).jpg/440px-Sally_Ride_(1984).jpg" onerror="this.style.display='none';" class="char-photo" alt="Sally Ride">
+      <span>Sally Ride</span>
+      <small>Primeira americana</small>
+    </div>
+    <div class="char-btn" data-name="Eileen Collins" data-color="#f59e0b">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Eileen_Collins_NASA.jpg/440px-Eileen_Collins_NASA.jpg" onerror="this.style.display='none';" class="char-photo" alt="Eileen Collins">
+      <span>Eileen Collins</span>
+      <small>Primeira comandante</small>
+    </div>
+  </div>
+  
+  <button class="btn-start" id="startBtn">Iniciar Missão 🚀</button>
+</div>
+
+<!-- CARREGANDO THREE.JS DE FORMA SEGURA (SEM MÓDULOS) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+// ==========================================
+// 1. VARIÁVEIS GLOBAIS E SETUP BÁSICO
+// ==========================================
+const canvas = document.getElementById('gameCanvas');
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x02010a, 0.015); // Nevoeiro para profundidade
+
+const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 2, 12);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+// ==========================================
+// 2. ILUMINAÇÃO (Para destacar os asteroides)
+// ==========================================
+scene.add(new THREE.AmbientLight(0x3a3a5a, 1.5)); // Luz ambiente clara
+const sunLight = new THREE.DirectionalLight(0xffffff, 2);
+sunLight.position.set(10, 10, -10);
+scene.add(sunLight);
+
+// ==========================================
+// 3. AMBIENTE (TERRA E ESTRELAS)
+// ==========================================
+const textureLoader = new THREE.TextureLoader();
+textureLoader.crossOrigin = 'anonymous'; // Evita bloqueios no Vercel
+
+// Planeta Terra
+const earthGeo = new THREE.SphereGeometry(30, 64, 64);
+const earthMat = new THREE.MeshStandardMaterial({
+  map: textureLoader.load('https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/textures/planets/earth_atmos_2048.jpg'),
+  roughness: 0.8, metalness: 0.1, emissive: new THREE.Color(0x001133), emissiveIntensity: 0.8
+});
+const earth = new THREE.Mesh(earthGeo, earthMat);
+earth.position.set(0, -35, -50);
+earth.rotation.z = 0.41;
+scene.add(earth);
+
+// Estrelas
+const starsGeo = new THREE.BufferGeometry();
+const starsCount = 3000;
+const starsPos = new Float32Array(starsCount * 3);
+for (let i = 0; i < starsCount * 3; i += 3) {
+  starsPos[i] = (Math.random() - 0.5) * 300;
+  starsPos[i+1] = (Math.random() - 0.5) * 300;
+  starsPos[i+2] = (Math.random() - 0.5) * 300 - 50; 
+}
+starsGeo.setAttribute('position', new THREE.BufferAttribute(starsPos, 3));
+const starsMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.25, transparent: true, opacity: 0.8 });
+const starField = new THREE.Points(starsGeo, starsMat);
+scene.add(starField);
+
+// ==========================================
+// 4. CÁPSULA MERCURY E ASTRONAUTA (3D)
+// ==========================================
+const capsule = new THREE.Group();
+scene.add(capsule);
+
+// Holofote da nave (Ilumina os asteroides à frente)
+const headlight = new THREE.PointLight(0x00ffff, 2, 40);
+headlight.position.set(0, 0, -5);
+capsule.add(headlight);
+
+// Corpo da Cápsula
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0x7a7a8a, metalness: 0.9, roughness: 0.2 });
+const body = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.0, 1.8, 32), bodyMat);
+body.position.y = 0.2;
+capsule.add(body);
+
+// Escudo Térmico (Fica brilhante no nível 3)
+const shieldMat = new THREE.MeshStandardMaterial({ color: 0x442211, metalness: 0.5, roughness: 0.8, emissive: new THREE.Color(0xff4400), emissiveIntensity: 0 });
+const shield = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.1, 0.25, 32), shieldMat);
+shield.position.y = -0.7;
+capsule.add(shield);
+
+// Astronauta 3D (Simplificado para r128)
+const pilotGroup = new THREE.Group();
+pilotGroup.position.set(0, 0.3, 0.3);
+
+const suitMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 });
+const suit = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 0.4, 16), suitMat);
+pilotGroup.add(suit);
+
+const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.22, 32, 32), suitMat);
+helmet.position.y = 0.3;
+pilotGroup.add(helmet);
+
+// Visor Dourado (Muda de cor com a personagem)
+const visorMat = new THREE.MeshStandardMaterial({ color: 0xffcc00, metalness: 1.0, roughness: 0.0, transparent: true, opacity: 0.9 });
+const visor = new THREE.Mesh(new THREE.SphereGeometry(0.23, 32, 32, 0, Math.PI * 2, 0, Math.PI / 1.8), visorMat);
+visor.position.y = 0.3;
+visor.rotation.x = Math.PI / 2.2;
+pilotGroup.add(visor);
+capsule.add(pilotGroup);
+
+// ==========================================
+// 5. SISTEMA DE PARTÍCULAS (FOGO E MOTOR)
+// ==========================================
+const particlePool = [];
+const particleGeo = new THREE.SphereGeometry(0.05, 4, 4);
+for (let i = 0; i < 100; i++) {
+  const mesh = new THREE.Mesh(particleGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
+  mesh.visible = false;
+  mesh.userData = { velocity: new THREE.Vector3(), life: 0 };
+  scene.add(mesh);
+  particlePool.push(mesh);
+}
+
+function emitParticle(pos, color, isFire = false) {
+  const p = particlePool.find(part => !part.visible);
+  if (!p) return;
+  p.position.copy(pos);
+  p.visible = true;
+  p.material.color.setHex(color);
+  p.material.opacity = 1;
+  p.userData.life = 1;
+  
+  if (isFire) {
+    p.userData.velocity.set((Math.random()-0.5)*0.3, (Math.random()-0.5)*0.3, 0.8 + Math.random());
+    p.scale.setScalar(2 + Math.random()*3);
+  } else {
+    p.userData.velocity.set((Math.random()-0.5)*0.1, -0.2, Math.random()*0.2);
+    p.scale.setScalar(0.5 + Math.random());
+  }
+}
+
+// ==========================================
+// 6. ASTEROIDES (POOLING E VISIBILIDADE)
+// ==========================================
+const asteroids = [];
+const asteroidPool = [];
+const astGeo = new THREE.IcosahedronGeometry(0.5, 1);
+
+// Deixa os asteroides irregulares
+const posAttr = astGeo.attributes.position;
+for (let i = 0; i < posAttr.count; i++) {
+  posAttr.setXYZ(i, posAttr.getX(i)*(0.8+Math.random()*0.4), posAttr.getY(i)*(0.8+Math.random()*0.4), posAttr.getZ(i)*(0.8+Math.random()*0.4));
+}
+astGeo.computeVertexNormals();
+
+// Material claro e metálico para refletir a luz da nave
+const astMat = new THREE.MeshStandardMaterial({ 
+  color: 0xaab0c0, roughness: 0.4, metalness: 0.8, flatShading: true,
+  emissive: new THREE.Color(0x223344), emissiveIntensity: 0.6
+});
+
+for (let i = 0; i < 40; i++) {
+  const mesh = new THREE.Mesh(astGeo, astMat);
+  mesh.visible = false;
+  scene.add(mesh);
+  asteroidPool.push(mesh);
+}
+
+// ==========================================
+// 7. VARIÁVEIS DE JOGO
+// ==========================================
+let gameState = 'menu';
+let selectedChar = { name: 'Jerrie Cobb', color: '#3b82f6' };
+let score = 0;
+let health = 3;
+let gameSpeed = 0.05;
+let currentLevel = 1;
+let heat = 0;
+let dialogueIndex = 0;
+let isTyping = false;
+let typeTimer;
+let targetX = 0;
+let keys = { left: false, right: false };
+let cameraShake = 0;
+let animationId;
+
+const dialogues = [
+  "Controle da missão, a cápsula está estabilizada. Iniciando testes.",
+  "Os exames foram exaustivos, mas passamos. Não somos cobaias, somos pilotos.",
+  "Disseram que não aguentaríamos a reentrada. Vamos provar o contrário agora.",
+  "Detritos à frente! O escudo térmico está aguentando a pressão.",
+  "A Terra vista daqui é linda. A história está sendo escrita hoje.",
+  "Entrando na atmosfera! Temperatura subindo, mas o controle está firme."
+];
+
+// Áudio Sintetizado
+let audioCtx, engineOsc, engineGain;
+function initAudio() {
+  if(audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  engineOsc = audioCtx.createOscillator();
+  engineGain = audioCtx.createGain();
+  engineOsc.type = 'sawtooth';
+  engineOsc.frequency.value = 50;
+  engineGain.gain.value = 0.05;
+  engineOsc.connect(engineGain);
+  engineGain.connect(audioCtx.destination);
+  engineOsc.start();
+}
+function playSFX(type) {
+  if(!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  const now = audioCtx.currentTime;
+  
+  if(type === 'hit') {
+    osc.type = 'square'; osc.frequency.setValueAtTime(100, now);
+    osc.frequency.exponentialRampToValueAtTime(30, now + 0.3);
+    gain.gain.setValueAtTime(0.5, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+    osc.start(); osc.stop(now + 0.3);
+  } else if(type === 'levelup') {
+    osc.type = 'sine'; osc.frequency.setValueAtTime(400, now);
+    osc.frequency.linearRampToValueAtTime(800, now + 0.2);
+    osc.frequency.linearRampToValueAtTime(1200, now + 0.4);
+    gain.gain.setValueAtTime(0.3, now); gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+    osc.start(); osc.stop(now + 0.5);
+  }
+}
+
+// ==========================================
+// 8. CONTROLES E INTERFACE
+// ==========================================
+window.addEventListener('keydown', e => {
+  if (['ArrowLeft','a','A'].includes(e.key)) keys.left = true;
+  if (['ArrowRight','d','D'].includes(e.key)) keys.right = true;
+});
+window.addEventListener('keyup', e => {
+  if (['ArrowLeft','a','A'].includes(e.key)) keys.left = false;
+  if (['ArrowRight','d','D'].includes(e.key)) keys.right = false;
+});
+canvas.addEventListener('touchstart', e => { targetX = (e.touches[0].clientX / window.innerWidth - 0.5) * 12; }, {passive:true});
+canvas.addEventListener('touchmove', e => { targetX = (e.touches[0].clientX / window.innerWidth - 0.5) * 12; }, {passive:true});
+
+document.querySelectorAll('.char-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.char-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedChar = { name: btn.dataset.name, color: btn.dataset.color };
+    document.getElementById('pilotName').textContent = selectedChar.name;
+    
+    if(visorMat) {
+      visorMat.color.set(selectedChar.color);
+      visorMat.emissive.set(selectedChar.color);
+      visorMat.emissiveIntensity = 0.5;
+    }
+  });
+});
+document.getElementById('pilotName').textContent = selectedChar.name;
+
+document.getElementById('startBtn').addEventListener('click', () => {
+  initAudio();
+  document.getElementById('ui').classList.add('hidden');
+  startGame();
+});
+
+function updateHUD() {
+  document.getElementById('scoreText').innerHTML = `${Math.floor(score)} <span style="font-size:1rem;color:#aaa;">km</span>`;
+  document.getElementById('levelText').textContent = currentLevel;
+  document.querySelectorAll('.shield-bar').forEach((bar, i) => {
+    if (i < health) bar.classList.add('active');
+    else bar.classList.remove('active');
+  });
+}
+
+function showLevelBanner(lvl, name) {
+  const banner = document.getElementById('levelBanner');
+  document.getElementById('lvlTitle').textContent = `NÍVEL ${lvl}`;
+  document.getElementById('lvlSub').textContent = name;
+  banner.classList.remove('show');
+  void banner.offsetWidth;
+  banner.classList.add('show');
+}
+
+function checkLevelUp() {
+  if (score > 300 && currentLevel === 1) {
+    currentLevel = 2; gameSpeed = 0.1; playSFX('levelup'); showLevelBanner(2, "CINTURÃO DE ASTEROIDES");
+  } else if (score > 800 && currentLevel === 2) {
+    currentLevel = 3; gameSpeed = 0.18; playSFX('levelup'); showLevelBanner(3, "REENTRADA CRÍTICA");
+  }
+}
+
+function typeText(text, speaker) {
+  document.getElementById('speakerName').textContent = speaker;
+  document.getElementById('dialogueBox').classList.add('active');
+  document.getElementById('dialogueText').innerHTML = '';
+  isTyping = true;
+  let i = 0;
+  clearInterval(typeTimer);
+  typeTimer = setInterval(() => {
+    if (i < text.length) {
+      document.getElementById('dialogueText').innerHTML = text.substring(0, i+1) + '<span class="cursor"></span>';
+      i++;
+    } else {
+      document.getElementById('dialogueText').innerHTML = text;
+      isTyping = false;
+      clearInterval(typeTimer);
+      setTimeout(() => { if (gameState === 'playing') document.getElementById('dialogueBox').classList.remove('active'); }, 5000);
+    }
+  }, 35);
+}
+
+function startGame() {
+  if(animationId) cancelAnimationFrame(animationId);
+  
+  gameState = 'playing';
+  score = 0; health = 3; gameSpeed = 0.05; currentLevel = 1; heat = 0;
+  dialogueIndex = 0; cameraShake = 0; targetX = 0;
+  capsule.position.set(0, 2, 0);
+  
+  asteroids.forEach(a => a.visible = false);
+  asteroids.length = 0;
+  particlePool.forEach(p => p.visible = false);
+  
+  updateHUD();
+  showLevelBanner(1, "ÓRBITA TERRESTRE");
+  document.getElementById('dialogueBox').classList.remove('active');
+  clearInterval(typeTimer);
+  if(engineGain) engineGain.gain.setTargetAtTime(0.05, audioCtx.currentTime, 0.5);
+  
+  animate();
+}
+
+function spawnAsteroid() {
+  const a = asteroidPool.find(ast => !ast.visible);
+  if (!a) return;
+  a.visible = true;
+  a.position.set((Math.random()-0.5)*15, 2 + Math.random()*5, -50 - Math.random()*20);
+  a.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+  
+  const sizeMult = currentLevel === 3 ? 2 : 1;
+  a.scale.setScalar((1 + Math.random()*1.5) * sizeMult);
+  
+  a.userData.speed = 0.2 + Math.random() * 0.3;
+  a.userData.rotSpeed = (Math.random()-0.5)*0.05;
+  asteroids.push(a);
+}
+
+// ==========================================
+// 9. LOOP PRINCIPAL (ANIMATE)
+// ==========================================
+const clock = new THREE.Clock();
+
+function animate() {
+  if (gameState === 'menu' || gameState === 'gameover') return;
+  animationId = requestAnimationFrame(animate);
+  
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const time = clock.getElapsedTime();
+
+  // Nave
+  if (keys.left) targetX -= 8 * dt;
+  if (keys.right) targetX += 8 * dt;
+  targetX = Math.max(-5, Math.min(5, targetX));
+  
+  capsule.position.x += (targetX - capsule.position.x) * 5 * dt;
+  capsule.rotation.z = (targetX - capsule.position.x) * 0.2;
+  capsule.position.y = 2 + Math.sin(time * 2) * 0.1;
+
+  // Câmera
+  if (cameraShake > 0) {
+    camera.position.x = (Math.random() - 0.5) * cameraShake;
+    camera.position.y = 2 + (Math.random() - 0.5) * cameraShake;
+    cameraShake -= dt * 5;
+  } else {
+    camera.position.x += (0 - camera.position.x) * 0.1;
+    camera.position.y += (2 - camera.position.y) * 0.1;
+  }
+
+  // Progressão
+  if (gameState === 'playing') {
+    score += 20 * dt;
+    checkLevelUp();
+    updateHUD();
+    if (dialogueIndex < dialogues.length && score > dialogueIndex * 80) {
+      if (!isTyping) { typeText(dialogues[dialogueIndex], selectedChar.name); dialogueIndex++; }
+    }
+  }
+
+  // Efeito Nível 3 (Fogo)
+  if (currentLevel === 3) {
+    heat = Math.min((score - 800) / 500, 1);
+    shieldMat.emissiveIntensity = heat * 3;
+    if (Math.random() < heat * 0.8) {
+      emitParticle(new THREE.Vector3(capsule.position.x + (Math.random()-0.5)*1.5, capsule.position.y - 1, 0), 0xff5500, true);
+    }
+    scene.fog.color.setRGB(0.2 * heat, 0.05, 0.02);
+    if(engineOsc) engineOsc.frequency.setTargetAtTime(80, audioCtx.currentTime, 0.1);
+  } else {
+    scene.fog.color.setHex(0x02010a);
+    if(engineOsc) engineOsc.frequency.setTargetAtTime(50, audioCtx.currentTime, 0.1);
+  }
+
+  // Spawn Asteroides
+  const spawnChance = currentLevel === 1 ? 0.3 : currentLevel === 2 ? 0.6 : 0.9;
+  if (Math.random() < gameSpeed * spawnChance) spawnAsteroid();
+
+  // Lógica dos Asteroides
+  for (let i = asteroids.length - 1; i >= 0; i--) {
+    const a = asteroids[i];
+    a.position.z += (gameSpeed * 20 + a.userData.speed) * dt * 10;
+    a.rotation.x += a.userData.rotSpeed;
+    a.rotation.y += a.userData.rotSpeed;
+
+    const dist = a.position.distanceTo(capsule.position);
+    if (dist < (a.scale.x * 0.5 + 0.8)) {
+      for (let j = 0; j < 20; j++) emitParticle(a.position, 0xff3366, true);
+      a.visible = false; asteroids.splice(i, 1);
+      health--; updateHUD(); cameraShake = 0.8; playSFX('hit');
+      shieldMat.emissive.setHex(0xff0000);
+      setTimeout(() => shieldMat.emissive.setHex(0xff4400), 200);
+      if (health <= 0) { gameOver(); return; }
+    } else if (a.position.z > 15) {
+      a.visible = false; asteroids.splice(i, 1);
+    }
+  }
+
+  // Partículas
+  particlePool.forEach(p => {
+    if (p.visible) {
+      p.position.addScaledVector(p.userData.velocity, dt * 60);
+      p.userData.life -= dt * 2;
+      p.material.opacity = p.userData.life;
+      if (p.userData.life <= 0) p.visible = false;
+    }
+  });
+
+  // Motor
+  if (Math.random() < 0.5) emitParticle(new THREE.Vector3(capsule.position.x, capsule.position.y - 1, 0), 0x00ffff);
+
+  // Rotação ambiente
+  starField.rotation.y += 0.0005;
+  earth.rotation.y += 0.0002;
+
+  renderer.render(scene, camera);
+}
+
+function gameOver() {
+  gameState = 'gameover';
+  if(engineGain) engineGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1);
+  const ui = document.getElementById('ui');
+  ui.classList.remove('hidden');
+  ui.querySelector('h1').textContent = 'SINAL PERDIDO';
+  ui.querySelector('h1').style.color = '#ff3366';
+  ui.querySelector('.subtitle').innerHTML = `A cápsula de <strong>${selectedChar.name}</strong> foi destruída no Nível ${currentLevel}.<br>Altitude atingida: <strong>${Math.floor(score)} km</strong>`;
+  document.getElementById('startBtn').textContent = 'TENTAR NOVAMENTE';
+  document.getElementById('startBtn').style.background = '#ff3366';
+  document.getElementById('startBtn').style.color = '#fff';
+  document.getElementById('dialogueBox').classList.remove('active');
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// Renderiza a cena do menu no fundo antes do jogador começar
+renderer.render(scene, camera);
+</script>
+</body>
+</html>
