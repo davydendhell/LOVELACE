@@ -121,6 +121,45 @@
     cursor:pointer; box-shadow:0 10px 30px rgba(255,216,77,0.4); transition:all 0.2s; text-transform:uppercase;
   }
   .btn-start:hover { transform:translateY(-2px); box-shadow:0 15px 40px rgba(255,216,77,0.6); }
+
+  /* ============ RESPONSIVO MOBILE ============ */
+@media (max-width: 768px){
+  #hud{ padding: 55px 12px 12px 12px; gap: 8px; }
+  .hud-panel{ padding: 8px 14px; border-radius: 6px; }
+  .hud-val{ font-size: 1.15rem; }
+  .hud-label{ font-size: 0.65rem; letter-spacing: 1px; margin-bottom: 2px; }
+  #pilotName{ font-size: 0.9rem; margin-bottom: 3px; }
+  .shield-bar{ width: 18px; height: 6px; }
+  .lvl-title{ font-size: clamp(1.8rem, 8vw, 3rem); }
+  .lvl-sub{ font-size: 0.9rem; margin-top: 6px; }
+  .char-btn{ width: 120px; padding: 12px 8px; }
+  .char-photo{ width: 60px; height: 60px; margin-bottom: 8px; border-width: 2px; }
+  .char-btn span{ font-size: 0.85rem; }
+  .char-btn small{ font-size: 0.65rem; }
+  .btn-start{ font-size: 1rem; padding: 14px 32px; letter-spacing: 1px; }
+  #dialogueBox{ bottom: 15px; padding: 15px 18px; min-height: 70px; width: 94%; }
+  #dialogueText{ font-size: 0.95rem; }
+  .speaker{ font-size: 0.7rem; padding: 3px 10px; top: -12px; left: 14px; }
+}
+
+@media (max-width: 480px){
+  h1{ font-size: clamp(1.8rem, 9vw, 2.5rem); letter-spacing: 2px; }
+  .subtitle{ font-size: 0.9rem; margin-bottom: 20px; }
+  .char-select{ gap: 8px; margin-bottom: 25px; }
+  .char-btn{ width: calc(50% - 8px); min-width: 130px; max-width: 160px; padding: 10px 6px; }
+  .char-photo{ width: 52px; height: 52px; }
+  .char-btn span{ font-size: 0.8rem; }
+  .char-btn small{ font-size: 0.6rem; }
+  #ui{ padding: 15px; }
+  .btn-start{ font-size: 0.9rem; padding: 12px 24px; width: 100%; max-width: 280px; }
+
+  /* HUD empilhado no celular pequeno */
+  #hud{ flex-direction: column; align-items: stretch; padding: 50px 10px 10px 10px; }
+  .hud-panel{ width: 100%; }
+  #pilotStatus{ text-align: left; }
+  .shield-container{ justify-content: flex-start; }
+}
+
 </style>
 </head>
 <body>
@@ -417,8 +456,23 @@ window.addEventListener('keyup', e => {
   if (['ArrowLeft','a','A'].includes(e.key)) keys.left = false;
   if (['ArrowRight','d','D'].includes(e.key)) keys.right = false;
 });
-canvas.addEventListener('touchstart', e => { targetX = (e.touches[0].clientX / window.innerWidth - 0.5) * 12; }, {passive:true});
-canvas.addEventListener('touchmove', e => { targetX = (e.touches[0].clientX / window.innerWidth - 0.5) * 12; }, {passive:true});
+// Controle por arraste (drag) — muito mais natural no celular
+let touchStartX = 0;
+let touchStartTargetX = 0;
+
+canvas.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartTargetX = targetX;
+}, { passive: true });
+
+canvas.addEventListener('touchmove', e => {
+  const delta = (e.touches[0].clientX - touchStartX) / window.innerWidth * 10;
+  targetX = Math.max(-5, Math.min(5, touchStartTargetX + delta));
+}, { passive: true });
+
+canvas.addEventListener('touchend', () => {
+  touchStartX = 0;
+});
 
 document.querySelectorAll('.char-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -645,6 +699,7 @@ window.addEventListener('resize', () => {
 
 // Renderiza a cena do menu no fundo antes do jogador começar
 renderer.render(scene, camera);
+
 </script>
 </body>
 </html>
