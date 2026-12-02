@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LOVELACE · Robótica humanoide a serviço da ciência</title>
 <meta name="description" content="Protótipo LOVELACE: astronomia, ciências da natureza, robótica com o AstroNAO, música com IA e preparação para a redação do ENEM.">
+<meta name="theme-color" content="#150a3a">
+<meta property="og:title" content="LOVELACE · Robótica humanoide a serviço da ciência">
+<meta property="og:description" content="Astronomia, robótica e preparação para o ENEM em uma experiência interativa.">
+<meta property="og:type" content="website">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +68,7 @@ nav.top a{ text-decoration:none; padding:.4rem .9rem; border-radius:999px; font-
 nav.top a:hover{ background:var(--card); color:var(--ink); }
 nav.top .brand{ font-weight:800; letter-spacing:.12em; color:var(--ink); margin-right:.6rem; }
 
-/* ============ DASHBOARD (3 BARRINHAS) ============ */
+/* ============ DASHBOARD ============ */
 #dashBtn{
   position:fixed; top:16px; right:16px; z-index:100;
   width:52px; height:52px; border-radius:14px; border:2px solid var(--card-b);
@@ -73,10 +77,7 @@ nav.top .brand{ font-weight:800; letter-spacing:.12em; color:var(--ink); margin-
   padding:0; transition:background .2s;
 }
 #dashBtn:hover{ background:rgba(255,255,255,.15); }
-#dashBtn span{
-  display:block; width:24px; height:3px; border-radius:2px;
-  background:var(--ink); transition:transform .2s, opacity .2s;
-}
+#dashBtn span{ display:block; width:24px; height:3px; border-radius:2px; background:var(--ink); transition:transform .2s, opacity .2s; }
 #dashBtn[aria-expanded="true"] span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
 #dashBtn[aria-expanded="true"] span:nth-child(2){ opacity:0; }
 #dashBtn[aria-expanded="true"] span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
@@ -101,6 +102,7 @@ nav.top .brand{ font-weight:800; letter-spacing:.12em; color:var(--ink); margin-
   font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
   color:var(--muted); padding:.4rem 1rem .2rem;
 }
+
 /* ============ HERO ============ */
 .hero{
   position:relative; min-height:min(92vh,820px); display:grid; place-items:center; overflow:hidden; isolation:isolate;
@@ -172,29 +174,16 @@ section.block > .lead{ color:var(--muted); max-width:70ch; margin:0 0 1.8rem; }
 .tag{ display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:.2rem .6rem; border-radius:999px; background:rgba(139,92,246,.22); color:var(--lav); }
 body.theme-cream .tag, body.theme-light .tag{ background:#e3defa; color:#2c1f8a }
 
-/* ============ NAO CARDS ============ */
-.nao-card{
-  display:flex; flex-direction:column; align-items:center; text-align:center;
-  gap:.6rem; padding:1.4rem 1.2rem;
-}
-.nao-card svg.nao-icon{
-  width:72px; height:72px; flex:none;
-  filter:drop-shadow(0 4px 12px rgba(109,93,252,.5));
-  animation:float 6s ease-in-out infinite;
-}
-.nao-card .nao-area{
-  font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
-  color:var(--lav); background:rgba(139,92,246,.25); padding:.15rem .6rem; border-radius:999px;
-}
+/* NAO cards */
+.nao-card{ display:flex; flex-direction:column; align-items:center; text-align:center; gap:.6rem; padding:1.4rem 1.2rem; }
+.nao-card svg.nao-icon{ width:72px; height:72px; flex:none; filter:drop-shadow(0 4px 12px rgba(109,93,252,.5)); animation:float 6s ease-in-out infinite; }
+.nao-card .nao-area{ font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--lav); background:rgba(139,92,246,.25); padding:.15rem .6rem; border-radius:999px; }
 .nao-card h3{ margin:.2rem 0 .1rem; font-size:1.05rem; line-height:1.3; }
 .nao-card p{ margin:0; color:var(--muted); font-size:.9rem; line-height:1.5; }
-.nao-card .nao-link{
-  margin-top:.4rem; font-weight:600; font-size:.85rem;
-  color:var(--lav); text-decoration:underline; text-underline-offset:3px;
-}
+.nao-card .nao-link{ margin-top:.4rem; font-weight:600; font-size:.85rem; color:var(--lav); text-decoration:underline; text-underline-offset:3px; }
 .nao-card .nao-link:hover{ color:#fff; }
 
-/* ============ QUIZ ============ */
+/* Quiz */
 .quiz{ display:grid; gap:1.2rem; grid-template-columns:160px 1fr; align-items:start; }
 .quiz .mascot{ text-align:center; }
 .quiz .mascot svg{ width:130px; height:130px; animation:float 6s ease-in-out infinite; }
@@ -215,7 +204,7 @@ body.theme-cream .tag, body.theme-light .tag{ background:#e3defa; color:#2c1f8a 
 .result .big{ font-size:3rem; font-weight:800; font-family:var(--font-title) }
 @media(max-width:640px){ .quiz{ grid-template-columns:1fr } .quiz .mascot{ display:flex; align-items:center; gap:.8rem; text-align:left } .quiz .mascot svg{ width:72px;height:72px } }
 
-/* ============ MÚSICA ============ */
+/* Música */
 .music{ display:grid; gap:1.2rem; grid-template-columns:1fr 1fr; }
 @media(max-width:800px){ .music{ grid-template-columns:1fr } }
 label{ display:block; font-weight:600; margin:.7rem 0 .25rem; font-size:.95rem }
@@ -228,7 +217,7 @@ textarea{ min-height:170px; resize:vertical; }
 .status{ margin-top:.8rem; font-size:.95rem; min-height:1.4em }
 audio{ width:100%; margin-top:.8rem }
 
-/* ============ REDAÇÕES ============ */
+/* Redações */
 .tabs{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem }
 .tab{ font:inherit; font-weight:600; padding:.55rem 1rem; border-radius:999px; border:2px solid var(--card-b); background:transparent; color:var(--ink); cursor:pointer }
 .tab[aria-selected="true"]{ background:var(--purple); border-color:var(--purple); color:#fff }
@@ -250,7 +239,7 @@ ul.clean{ padding-left:1.2rem; margin:.4rem 0 }
 
 footer{ text-align:center; padding:4rem 1rem 6rem; color:var(--muted); font-size:.9rem }
 
-/* ============ ACESSIBILIDADE ============ */
+/* Acessibilidade */
 #a11yBtn{
   position:fixed; right:16px; bottom:16px; z-index:90; width:58px; height:58px; border-radius:50%; border:0; cursor:pointer;
   background:var(--focus); color:#111; font-size:1.7rem; box-shadow:0 8px 24px rgba(0,0,0,.4);
@@ -273,7 +262,7 @@ body.dys #a11yPanel, body.dys #a11yPanel *{ font-family:'OpenDyslexic','Lexend',
 #ruler{ position:fixed; left:0; right:0; height:84px; top:40vh; z-index:80; pointer-events:none; display:none; box-shadow:0 0 0 100vmax rgba(0,0,0,.6); border-top:2px solid var(--focus); border-bottom:2px solid var(--focus); }
 body.ruler-on #ruler{ display:block }
 
-/* ============ IMPRESSÃO ============ */
+/* Impressão */
 #printArea{ display:none }
 @media print{
   @page{ margin:18mm }
@@ -288,12 +277,13 @@ body.ruler-on #ruler{ display:block }
   #printArea .line{ border-bottom:1px solid #777; height:24pt }
   #printArea.dys, #printArea.dys *{ font-family:'OpenDyslexic','Lexend',Verdana,sans-serif !important; font-size:12pt }
 }
+
 </style>
 </head>
 <body>
 <a class="skip" href="#aulas">Pular para o conteúdo</a>
 
-<!-- ======= Símbolos SVG reutilizáveis ======= -->
+<!-- SVG symbols -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <radialGradient id="gHead" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#4f7bff"/><stop offset="1" stop-color="#0b2bb8"/></radialGradient>
@@ -314,37 +304,32 @@ body.ruler-on #ruler{ display:block }
   </defs>
 </svg>
 
-<!-- ======= DASHBOARD (3 BARRINHAS) ======= -->
+<!-- Dashboard -->
 <button id="dashBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="dashPanel">
   <span></span><span></span><span></span>
 </button>
 
 <div id="dashPanel" role="navigation" aria-label="Menu principal">
   <p class="dash-title">Navegação</p>
-  <a href="#aulas"> NAO Cards </a>
-  <a href="#quiz"> Quiz AstroNAO</a>
-  <a href="#musica"> Música com IA</a>
-  <a href="#redacoes"> Redações</a>
-  <a href="#enem"> ENEM</a>
-   <a href="jogo.html"> JOGO</a>
-  <a href="espaco3d.html"> Sistema Solar 3D</a>
-  <p class="dash-title" style="margin-top:.4rem">Social</p>
-  <a href="#recorte-social"> Recorte Social</a>
+  <a href="#aulas">NAO Cards</a>
+  <a href="#quiz">Quiz AstroNAO</a>
+  <a href="#redacoes">Redações</a>
+  <a href="#enem">ENEM</a>
+  <a href="jogo.html">Jogo Mercury</a>
+  <a href="espaco3d.html">Sistema Solar 3D</a>
 </div>
 
 <nav class="top" aria-label="Navegação principal">
   <span class="brand">LOVELACE</span>
   <a href="#aulas">NAO Cards</a>
   <a href="#quiz">Quiz</a>
-  <a href="#musica">Música com IA</a>
   <a href="#redacoes">Redações</a>
   <a href="#enem">ENEM</a>
-   <a href="jogo.html"> Jogo Mercury </a>
-  <a href="#recorte-social">Recorte Social</a>
+  <a href="jogo.html">Jogo Mercury</a>
   <a href="espaco3d.html">Sistema 3D</a>
 </nav>
 
-<!-- ======= HERO ======= -->
+<!-- HERO -->
 <header class="hero">
   <div class="planet-wrap" aria-hidden="true">
     <div class="ring back"></div>
@@ -374,14 +359,14 @@ body.ruler-on #ruler{ display:block }
 </header>
 
 <main>
-<!-- ======= CARDS NAO (substituem vídeo-aulas) ======= -->
+<!-- CARDS NAO -->
 <section class="block" id="aulas" aria-labelledby="h-aulas">
   <h2 id="h-aulas">🤖 AstroNAO apresenta: Mulheres na corrida espacial</h2>
-  <p class="lead">Cards informativos com o robô NAO, inspirados no artigo <em>Lovelace’s Woman in Space Program</em> da NASA. Cada card destaca uma etapa da história das mulheres pioneiras na astronáutica. Clique para ler o artigo original.</p>
+  <p class="lead">Cards informativos com o robô NAO, inspirados no artigo <em>Lovelace’s Woman in Space Program</em> da NASA. Cada card destaca uma etapa da história das mulheres pioneiras na astronáutica.</p>
   <div class="grid" id="naoGrid"></div>
 </section>
 
-<!-- ======= QUIZ ======= -->
+<!-- QUIZ -->
 <section class="block" id="quiz" aria-labelledby="h-quiz">
   <h2 id="h-quiz">🛰️ Missão AstroNAO: quiz de astronomia</h2>
   <p class="lead">Questões no estilo ENEM sobre Terra, Lua, Sol, estrelas e exploração espacial. O AstroNAO explica cada resposta.</p>
@@ -393,7 +378,7 @@ body.ruler-on #ruler{ display:block }
   </div>
 </section>
 
-<!-- ======= MÚSICA ======= -->
+<!-- MÚSICA -->
 <section class="block" id="musica" aria-labelledby="h-musica">
   <h2 id="h-musica">🎵 Estúdio de música com IA</h2>
   <p class="lead">Transforme um conceito de astronomia em música para memorizar melhor. Gere o pedido (prompt), copie e abra o app de música com IA.</p>
@@ -415,6 +400,7 @@ body.ruler-on #ruler{ display:block }
       <input type="text" id="mTitulo" value="Viagem com o AstroNAO">
       <div class="q-actions">
         <button class="btn ghost" id="mCopiar" type="button">📋 Copiar</button>
+        <button class="btn ghost" id="mGerar" type="button">✨ Gerar prompt</button>
       </div>
     </div>
     <div class="card">
@@ -422,6 +408,7 @@ body.ruler-on #ruler{ display:block }
       <textarea id="mPrompt"></textarea>
       <div class="q-actions">
         <a class="btn" id="mAbrir" href="#" target="_blank" rel="noopener">🎧 Abrir app de música IA</a>
+        <button class="btn ghost" id="mApi" type="button" hidden>🎼 Gerar via API</button>
       </div>
       <p class="status" id="mStatus" role="status"></p>
       <audio id="mAudio" controls hidden></audio>
@@ -429,23 +416,33 @@ body.ruler-on #ruler{ display:block }
   </div>
 </section>
 
-<!-- ======= REDAÇÕES ======= -->
-<section class="block" id="redacoes" aria-labelledby="h-red">
-  <h2 id="h-red">📝 Redações prontas para imprimir</h2>
-  <p class="lead">Modelos dissertativo-argumentativos sobre astronomia e robótica com o personagem AstroNAO. Ative “Mostrar estrutura” para enxergar introdução, desenvolvimento e proposta de intervenção, e depois imprima.</p>
-  <div class="tabs" role="tablist" id="essayTabs" aria-label="Escolha a redação"></div>
-  <article class="card essay" id="essayView" role="tabpanel" tabindex="0"></article>
-  <div class="tools">
-    <label><input type="checkbox" id="chkStruct"> Mostrar estrutura</label>
+<!-- REDAÇÕES -->
+<section class="block" id="redacoes" aria-labelledby="h-redacoes">
+  <h2 id="h-redacoes">📝 Redações para o ENEM</h2>
+  <p class="lead">Modelos de estudo com estrutura de introdução, desenvolvimento e conclusão. Escolha um tema, veja a estrutura, ouça a leitura em voz alta ou imprima.</p>
+
+  <div class="tabs" id="essayTabs" role="tablist" aria-label="Temas de redação"></div>
+
+  <div id="essayView" class="card essay" role="tabpanel"></div>
+
+  <div id="myEssayEditor" class="card essay" style="display:none;" role="tabpanel">
+    <h3 style="margin-top:0; font-family:var(--font-title);">✍️ Escreva sua própria redação</h3>
+    <p class="theme" style="margin-bottom:1rem;">Tema livre. O texto fica salvo automaticamente no seu navegador.</p>
+    <textarea id="customEssay" placeholder="Digite sua introdução, desenvolvimento e conclusão aqui..." style="width:100%; min-height:350px; margin-top:1rem; padding:1rem; background:rgba(0,0,0,0.2); color:var(--ink); border:1px solid var(--card-b); border-radius:12px; font-family:inherit; font-size:1rem; line-height:1.6; resize:vertical;"></textarea>
+    <p class="note" style="margin-top:.5rem;">Seu texto é salvo automaticamente no navegador enquanto você digita.</p>
+  </div>
+
+  <div class="tools" id="essayTools">
+    <label id="lblStruct"><input type="checkbox" id="chkStruct"> Mostrar estrutura</label>
     <label><input type="checkbox" id="chkPrintStruct"> Incluir rótulos na impressão</label>
     <button class="btn" id="btnPrint" type="button">🖨️ Imprimir esta redação</button>
     <button class="btn ghost" id="btnPrintLines" type="button">📄 Folha pautada de rascunho</button>
     <button class="btn ghost" id="btnSpeak" type="button">🔊 Ouvir redação</button>
   </div>
-  <p class="note">Atenção: no ENEM, a redação precisa ser autoral. Estes textos são <strong>modelos de estudo</strong>. Observe a estrutura e depois escreva a sua com outro recorte e outros repertórios. O AstroNAO é um personagem didático; na prova, use repertório real (autores, leis, fatos).</p>
+  <p class="note">Atenção: no ENEM, a redação precisa ser autoral. Estes textos são <strong>modelos de estudo</strong>. Observe a estrutura e depois escreva a sua com outro recorte e outros repertórios.</p>
 </section>
 
-<!-- ======= ENEM ======= -->
+<!-- ENEM -->
 <section class="block" id="enem" aria-labelledby="h-enem">
   <h2 id="h-enem">🎯 Como isso ajuda no ENEM</h2>
   <p class="lead">Astronomia e robótica trazem repertório para a redação e treinam a leitura de textos científicos das Ciências da Natureza.</p>
@@ -453,8 +450,8 @@ body.ruler-on #ruler{ display:block }
     <table>
       <thead><tr><th>Competência</th><th>O que avalia</th><th>Como o LOVELACE treina</th></tr></thead>
       <tbody>
-        <tr><td><strong>C1</strong></td><td>Domínio da norma culta</td><td>Leitura dos modelos, folha pautada e revisão com a lista abaixo.</td></tr>
-        <tr><td><strong>C2</strong></td><td>Compreensão do tema e repertório</td><td>Fatos reais de astronomia e tecnologia (exploração de Marte, Marcos Pontes, Ada Lovelace) como repertório produtivo.</td></tr>
+        <tr><td><strong>C1</strong></td><td>Domínio da norma culta</td><td>Leitura dos modelos, folha pautada e revisão.</td></tr>
+        <tr><td><strong>C2</strong></td><td>Compreensão do tema e repertório</td><td>Fatos reais de astronomia e tecnologia como repertório produtivo.</td></tr>
         <tr><td><strong>C3</strong></td><td>Seleção e organização de argumentos</td><td>Rótulos de estrutura: tese, argumento 1, argumento 2.</td></tr>
         <tr><td><strong>C4</strong></td><td>Coesão textual</td><td>Observe conectivos como “Em primeiro lugar”, “Além disso”, “Portanto”.</td></tr>
         <tr><td><strong>C5</strong></td><td>Proposta de intervenção</td><td>Modelos com agente, ação, meio, finalidade e detalhamento.</td></tr>
@@ -469,8 +466,7 @@ body.ruler-on #ruler{ display:block }
       <p>Questões sobre estações, fases da Lua, gravitação, energia das estrelas e efeito estufa aparecem em contextos cotidianos. Resolver o quiz acima treina esse tipo de raciocínio.</p></div>
     <div class="card"><h3>🧠 Dica de estudo</h3>
       <p>Assista a uma vídeo-aula, faça o quiz, ouça a música e escreva um parágrafo seu. Repetir esse ciclo ajuda a fixar o conteúdo.</p>
-      <a class="btn" href="espaco3d.html">🌌 Explorar o Sistema Solar 3D</a>
-    </div>
+      <a class="btn" href="espaco3d.html">🌌 Explorar o Sistema Solar 3D</a></div>
   </div>
 </section>
 </main>
@@ -480,213 +476,10 @@ body.ruler-on #ruler{ display:block }
   Referência: Lovelace's Woman in Space Program · <a href="https://www.nasa.gov/history/lovelaces-woman-in-space-program/" target="_blank" rel="noopener">Projeto Espacial</a></p>
 </footer>
 
-<!-- ======= ÁREA DE IMPRESSÃO ======= -->
+<!-- Área de impressão -->
 <div id="printArea" aria-hidden="true"></div>
 
-<!-- ===================== INÍCIO DO BLOCO RECORTE SOCIAL ===================== -->
-<style>
-#recorte-social{
-  --brand:#5A14D0; --brand-2:#8b5cf6; --lav:#d6c4ff; --gold:#ffd682;
-  --ink:#f4f0ff; --muted:#c3b6ea; --card:rgba(255,255,255,.07); --line:rgba(214,196,255,.22);
-  position:relative; isolation:isolate; overflow:hidden;
-  padding:clamp(56px,9vw,104px) clamp(18px,5vw,56px);
-  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  color:var(--ink); line-height:1.55; box-sizing:border-box;
-  background:
-    radial-gradient(900px 500px at 85% -10%, rgba(139,92,246,.45), transparent 60%),
-    radial-gradient(700px 500px at 0% 100%, rgba(90,20,208,.55), transparent 60%),
-    linear-gradient(160deg,#12052f 0%,#21095a 55%,#2b0f70 100%);
-}
-#recorte-social *{box-sizing:border-box}
-#recorte-social .rs-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
-#recorte-social .rs-ring{position:absolute;right:-90px;top:-40px;width:min(520px,70vw);opacity:.55;z-index:0;pointer-events:none}
-#recorte-social .rs-eyebrow{font-weight:600;font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--lav);margin:0 0 14px}
-#recorte-social h2{font-family:'Bitter',Georgia,serif;font-weight:700;margin:0 0 16px;font-size:clamp(1.9rem,5.2vw,3.1rem);line-height:1.12;max-width:18ch}
-#recorte-social h2 em{font-style:normal;color:var(--gold)}
-#recorte-social .rs-lead{max-width:62ch;margin:0 0 36px;color:var(--muted);font-size:clamp(1rem,2.4vw,1.12rem)}
-#recorte-social .rs-stats{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:0 0 54px;padding:0;list-style:none}
-#recorte-social .rs-stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#recorte-social .rs-stat b{display:block;font-family:'Bitter',Georgia,serif;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.1;color:var(--gold)}
-#recorte-social .rs-stat span{display:block;margin-top:6px;font-size:.92rem}
-#recorte-social .rs-stat a{display:inline-block;margin-top:8px;font-size:.74rem;color:var(--lav);text-decoration:underline;text-underline-offset:3px}
-#recorte-social .rs-group{display:flex;align-items:center;gap:14px;margin:0 0 20px;font-size:.82rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--lav)}
-#recorte-social .rs-group::after{content:"";flex:1;height:1px;background:var(--line)}
-#recorte-social .rs-grid{display:grid;gap:18px;grid-template-columns:1fr;margin:0 0 46px}
-@media (min-width:760px){#recorte-social .rs-grid{grid-template-columns:repeat(2,1fr)}}
-#recorte-social .rs-card{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1px solid var(--line);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
-#recorte-social .rs-card:hover{transform:translateY(-4px);border-color:rgba(255,214,130,.55);box-shadow:0 18px 40px rgba(10,2,40,.45)}
-#recorte-social .rs-meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:.76rem;color:var(--muted)}
-#recorte-social .rs-tag{background:var(--brand);color:#fff;font-weight:600;padding:4px 12px;border-radius:999px;letter-spacing:.03em}
-#recorte-social .rs-card h3{margin:0;font-family:'Bitter',Georgia,serif;font-size:1.18rem;line-height:1.3}
-#recorte-social .rs-card h3 a{color:inherit;text-decoration:none}
-#recorte-social .rs-card h3 a:hover{text-decoration:underline;text-underline-offset:4px}
-#recorte-social .rs-card p{margin:0;color:var(--muted);font-size:.95rem}
-#recorte-social .rs-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:6px}
-#recorte-social .rs-by{display:flex;align-items:center;gap:12px;font-size:.84rem}
-#recorte-social .rs-by small{display:block;color:var(--muted);font-size:.74rem}
-#recorte-social .rs-by strong{font-weight:600}
-#recorte-social .rs-avatar{position:relative;width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#fff;background:linear-gradient(145deg,var(--brand-2),var(--brand))}
-#recorte-social .rs-avatar::after{content:"";position:absolute;left:-9px;right:-9px;top:50%;height:14px;margin-top:-7px;border:2px solid var(--gold);border-radius:50%;transform:rotate(-18deg);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:.95}
-#recorte-social .rs-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.85rem;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;background:var(--brand);border:1px solid rgba(255,255,255,.18);transition:background .2s ease,transform .2s ease}
-#recorte-social .rs-link:hover{background:#6d28f0;transform:translateX(2px)}
-#recorte-social a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
-#recorte-social .rs-note{font-size:.78rem;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;max-width:80ch}
-#recorte-social .rs-ods{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-#recorte-social .rs-ods span{font-size:.76rem;font-weight:600;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 12px}
-@media (prefers-reduced-motion:reduce){
-  #recorte-social .rs-card,#recorte-social .rs-link{transition:none}
-  #recorte-social .rs-card:hover{transform:none}
-}
-</style>
-
-<section id="recorte-social" aria-labelledby="rs-titulo">
-  <svg class="rs-ring" viewBox="0 0 520 220" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="rs-g" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#8b5cf6" stop-opacity=".1"/>
-        <stop offset=".5" stop-color="#d6c4ff"/>
-        <stop offset="1" stop-color="#ffd682" stop-opacity=".8"/>
-      </linearGradient>
-    </defs>
-    <g transform="rotate(-14 260 110)" fill="none" stroke="url(#rs-g)">
-      <ellipse cx="260" cy="110" rx="250" ry="62" stroke-width="10"/>
-      <ellipse cx="260" cy="110" rx="222" ry="52" stroke-width="4" opacity=".8"/>
-      <ellipse cx="260" cy="110" rx="196" ry="44" stroke-width="2" opacity=".6"/>
-    </g>
-  </svg>
-
-  <div class="rs-inner">
-    <p class="rs-eyebrow">Recorte social · Recife</p>
-    <h2 id="rs-titulo">Robótica que chega a <em>quem mais precisa</em></h2>
-    <p class="rs-lead">
-      O LOVELACE nasce dentro de uma rede pública que já ensina robótica há anos. A imprensa local registrou esse caminho,
-      e parte dessas histórias foi assinada por mulheres, a mesma força que inspira o programa que dá nome ao projeto.
-    </p>
-
-    <ul class="rs-stats" id="rs-stats"></ul>
-
-    <h3 class="rs-group" id="rs-g1">Reportagens assinadas por mulheres</h3>
-    <div class="rs-grid" id="rs-assinadas" aria-labelledby="rs-g1"></div>
-
-    <h3 class="rs-group" id="rs-g2">Mais cobertura local</h3>
-    <div class="rs-grid" id="rs-outras" aria-labelledby="rs-g2"></div>
-
-    <div class="rs-ods" aria-label="Objetivos de Desenvolvimento Sustentável">
-      <span>ODS 4 · Educação de qualidade</span>
-      <span>ODS 5 · Igualdade de gênero</span>
-      <span>ODS 10 · Redução das desigualdades</span>
-    </div>
-    <p class="rs-note">
-      Os resumos foram escritos pela equipe LOVELACE com nossas palavras. O texto completo, as imagens e os direitos
-      pertencem aos veículos e às autoras, e por isso cada cartão leva à matéria original.
-    </p>
-  </div>
-</section>
-
-<script>
-(function () {
-  var STATS = [
-    { n: "2014", t: "Recife cria por decreto o programa Robótica na Escola, com uma frente de humanoides.",
-      f: "Ciência & Educação (2023)", u: "https://doi.org/10.1590/1516-731320230005" },
-    { n: "1ª na América Latina", t: "a receber a nova geração do robô NAO, em 2019, na rede municipal.",
-      f: "Diario de Pernambuco", u: "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2019/03/rede-municipal-de-ensino-do-recife-ganha-novo-laboratorio-de-tecnologi.html" },
-    { n: "≈ 4 mil", t: "estudantes da rede esperados no Festival de Programação e Robótica 2026.",
-      f: "Folha de Pernambuco", u: "https://www.folhape.com.br/noticias/festival-de-robotica-reune-cerca-de-4-mil-estudantes-no-recife-expo/508405/" },
-    { n: "ODS 4 · 5 · 10", t: "eixos dos trabalhos apresentados no festival de 2026.",
-      f: "Folha de Pernambuco", u: "https://www.folhape.com.br/noticias/festival-de-robotica-reune-cerca-de-4-mil-estudantes-no-recife-expo/508405/" }
-  ];
-
-  var MATERIAS = [
-    { veiculo: "Agência Brasil", data: "16 nov 2026",
-      titulo: "Jovens com medida socioeducativa têm oficina de robótica no REC’n’Play",
-      resumo: "Jovens mulheres em medida socioeducativa constroem robôs e competem entre si em uma oficina do festival do Porto Digital e do Sebrae, fruto de um projeto com a CESAR School e a Funase.",
-      autora: "Elaine Patricia Cruz", papel: "Repórter da Agência Brasil",
-      url: "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-11/jovens-com-medida-socioeducativa-tem-oficina-de-robotica-no-recnplay" },
-
-    { veiculo: "Porto Digital", data: "31 ago 2026",
-      titulo: "Estudantes do Embarque Digital vencem hackathon durante Festival de Programação e Robótica",
-      resumo: "Bolsistas do Embarque Digital venceram o hackathon HackEdu do festival, depois de uma formação em robótica da Residência Tecnológica em parceria com o CETEC, da Prefeitura do Recife.",
-      autora: "Marjourie Corrêa", papel: "Porto Digital",
-      url: "https://jornaldigital.recife.br/2026/08/31/estudantes-do-embarque-digital-vencem-hackathon-durante-festival-de-programacao-e-robotica/" },
-
-    { veiculo: "Diario de Pernambuco", data: "13 mar 2019",
-      titulo: "Rede municipal de ensino do Recife ganha novo laboratório de tecnologia e inovação",
-      resumo: "A cidade foi a primeira da América Latina a receber a nova geração do NAO: dez robôs chegaram à rede junto com um laboratório de ciência e tecnologia em uma escola da Várzea.",
-      autora: "", papel: "",
-      url: "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2019/03/rede-municipal-de-ensino-do-recife-ganha-novo-laboratorio-de-tecnologi.html" },
-
-    { veiculo: "Folha de Pernambuco", data: "4 set 2024",
-      titulo: "Festival de Programação e Robótica do Recife: confira a programação do evento",
-      resumo: "O festival reuniu competições de robótica e um hackathon voltado a aplicações para o NAO, aberto a participantes do Embarque Digital e do Robótica na Escola.",
-      autora: "", papel: "",
-      url: "https://www.folhape.com.br/noticias/festival-de-programacao-e-robotica-do-recife/358615/" }
-  ];
-
-  function el(tag, cls, txt) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (txt) n.textContent = txt;
-    return n;
-  }
-  function iniciais(nome) {
-    var p = nome.trim().split(/\s+/);
-    return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
-  }
-  function link(href, cls, txt) {
-    var a = el("a", cls, txt);
-    a.href = href; a.target = "_blank"; a.rel = "noopener noreferrer";
-    return a;
-  }
-
-  var stats = document.getElementById("rs-stats");
-  STATS.forEach(function (s) {
-    var li = el("li", "rs-stat");
-    li.appendChild(el("b", "", s.n));
-    li.appendChild(el("span", "", s.t));
-    li.appendChild(link(s.u, "", "Fonte: " + s.f));
-    stats.appendChild(li);
-  });
-
-  function card(m) {
-    var c = el("article", "rs-card");
-    var meta = el("div", "rs-meta");
-    meta.appendChild(el("span", "rs-tag", m.veiculo));
-    meta.appendChild(el("time", "", m.data));
-    c.appendChild(meta);
-
-    var h = el("h3");
-    h.appendChild(link(m.url, "", m.titulo));
-    c.appendChild(h);
-    c.appendChild(el("p", "", m.resumo));
-
-    var foot = el("div", "rs-foot");
-    if (m.autora) {
-      var by = el("div", "rs-by");
-      by.appendChild(el("span", "rs-avatar", iniciais(m.autora)));
-      var info = el("div");
-      var s1 = el("small", "", "Assinada por");
-      info.appendChild(s1);
-      info.appendChild(el("strong", "", m.autora));
-      if (m.papel) info.appendChild(el("small", "", m.papel));
-      by.appendChild(info);
-      foot.appendChild(by);
-    } else {
-      foot.appendChild(el("span", "rs-meta", ""));
-    }
-    foot.appendChild(link(m.url, "rs-link", "Ler a matéria ↗"));
-    c.appendChild(foot);
-    return c;
-  }
-
-  var a = document.getElementById("rs-assinadas");
-  var o = document.getElementById("rs-outras");
-  MATERIAS.forEach(function (m) { (m.autora ? a : o).appendChild(card(m)); });
-})();
-</script>
-<!-- ====================== FIM DO BLOCO RECORTE SOCIAL ====================== -->
-
-<!-- ======= ACESSIBILIDADES =========== -->
-
+<!-- Acessibilidade -->
 <div id="ruler" aria-hidden="true"></div>
 <button id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yPanel" aria-label="Abrir painel de acessibilidade">♿</button>
 <aside id="a11yPanel" aria-label="Painel de acessibilidade" role="dialog">
@@ -713,236 +506,195 @@ body.ruler-on #ruler{ display:block }
   <div class="row"><button class="btn ghost" id="aReset" type="button" style="color:#1a1a33;border-color:#c9cdf2">Restaurar padrão</button><button class="btn" id="aStop" type="button">⏹ Parar voz</button></div>
 </aside>
 
+<!-- VLibras -->
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
 <script>
-/* =====================================================================
-   CONFIGURAÇÃO — edite aqui
-   ===================================================================== */
-const CONFIG = {
-  cards: [
-    {
-      area: "Programa Lovelace",
-      titulo: "O que foi o Programa Mulher no Espaço?",
-      desc: "Projeto privado dos anos 1960 que testou mulheres pilotos para aptidão de astronauta. Idealizado pelo Dr. William Randolph Lovelace II e apoiado por Jacqueline Cochran.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
-    },
-    {
-      area: "Jerrie Cobb",
-      titulo: "A primeira a passar nos testes",
-      desc: "Em 1960, Geraldyn “Jerrie” Cobb tornou-se a primeira mulher a passar no mesmo regime de exames físicos usado pela NASA para selecionar astronautas.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
-    },
-    {
-      area: "As 13 finalistas",
-      titulo: "As mulheres que passaram nos exames",
-      desc: "Das 19 pilotos testadas, 13 passaram nos rigorosos exames físicos do Lovelace Clinic, incluindo Jerrie Cobb, Wally Funk, Jane Hart e outras pioneiras.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
-    },
-    {
-      area: "Wally Funk",
-      titulo: "A mais jovem candidata",
-      desc: "Com apenas 23 anos, Wally Funk era instrutora de voo e se tornou uma das finalistas do programa, décadas antes de finalmente voar ao espaço em 2021.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
-    },
-    {
-      area: "Audiências de 1962",
-      titulo: "Congresso debate discriminação",
-      desc: "Em julho de 1962, o Congresso dos EUA realizou audiências sobre a discriminação sexual no programa espacial, dois anos antes do Civil Rights Act de 1964.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
-    },
-    {
-      area: "Sally Ride",
-      titulo: "A primeira americana no espaço",
-      desc: "Em 1983, Sally Ride tornou-se a primeira mulher americana a voar ao espaço, iniciando uma nova era para as mulheres na NASA.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
-    },
-    {
-      area: "Eileen Collins",
-      titulo: "Primeira mulher a comandar o ônibus espacial",
-      desc: "Eileen Collins foi a primeira mulher a pilotar (1995) e a comandar (1999) um ônibus espacial. Em 2005, comandou a missão de retorno ao voo da NASA.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
-    },
-    {
-      area: "Legado",
-      titulo: "Inspiração para o LOVELACE",
-      desc: "O programa Lovelace abriu caminho para futuras gerações. Hoje, o robô NAO e o projeto LOVELACE homenageiam essa luta por igualdade na ciência e na exploração espacial.",
-      link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/"
+  if(window.VLibras) new window.VLibras.Widget({ rootPath: 'https://vlibras.gov.br/app', position: 'L' });
+</script>
+
+<script>
+/* =============================================================
+   LOVELACE — script unificado
+   ============================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- Utilidades ---------- */
+  const $  = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  // localStorage com debounce
+  const store = {
+    get(k, d=null){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+    _timers: {},
+    setDebounced(k, v, ms=250){
+      clearTimeout(this._timers[k]);
+      this._timers[k] = setTimeout(() => this.set(k, v), ms);
     }
-  ],
-  musica: {
-    appUrl: "https://suno.com",
+  };
+
+  /* ---------- Voz ---------- */
+  function falar(texto){
+    if(!('speechSynthesis' in window)){ alert('Seu navegador não tem leitura em voz alta.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = 'pt-BR'; u.rate = 0.9;
+    speechSynthesis.speak(u);
   }
-};
+  function pararVoz(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
+  window.LOVELACE = { falar, pararVoz };
 
-/* =====================================================================
-   UTILIDADES
-   ===================================================================== */
-const $  = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const store = {
-  get(k, d=null){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-};
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ---------- Voz (leitura em voz alta) ---------- */
-function falar(texto){
-  if(!('speechSynthesis' in window)){ alert('Seu navegador não tem leitura em voz alta.'); return; }
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = 'pt-BR'; u.rate = 0.9;
-  speechSynthesis.speak(u);
-}
-function pararVoz(){ if('speechSynthesis' in window) speechSynthesis.cancel(); }
-
-/* =====================================================================
-   CARDS NAO
-   ===================================================================== */
-function renderCardsNAO(){
-  const grid = $('#naoGrid');
-  if (!grid) return;
-  grid.innerHTML = CONFIG.cards.map(c => `
-    <div class="card nao-card">
-      <svg class="nao-icon" aria-hidden="true"><use href="#nao"/></svg>
-      <span class="nao-area">${esc(c.area)}</span>
-      <h3>${esc(c.titulo)}</h3>
-      <p>${esc(c.desc)}</p>
-      <a class="nao-link" href="${esc(c.link)}" target="_blank" rel="noopener">Ler no artigo da NASA ↗</a>
-    </div>
-  `).join('');
-}
-
-/* =====================================================================
-   DASHBOARD (3 BARRINHAS)
-   ===================================================================== */
-function initDashboard(){
-  const btn = $('#dashBtn');
-  const panel = $('#dashPanel');
-  if (!btn || !panel) return;
-
-  btn.addEventListener('click', () => {
-    const open = panel.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!panel.contains(e.target) && !btn.contains(e.target)) {
-      panel.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
+  /* ---------- CONFIG ---------- */
+  const CONFIG = {
+    cards: [
+      { area: "Programa Lovelace", titulo: "O que foi o Programa Mulher no Espaço?", desc: "Projeto privado dos anos 1960 que testou mulheres pilotos para aptidão de astronauta. Idealizado pelo Dr. William Randolph Lovelace II e apoiado por Jacqueline Cochran.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" },
+      { area: "Jerrie Cobb", titulo: "A primeira a passar nos testes", desc: "Em 1960, Geraldyn “Jerrie” Cobb tornou-se a primeira mulher a passar no mesmo regime de exames físicos usado pela NASA para selecionar astronautas.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" },
+      { area: "As 13 finalistas", titulo: "As mulheres que passaram nos exames", desc: "Das 19 pilotos testadas, 13 passaram nos rigorosos exames físicos do Lovelace Clinic, incluindo Jerrie Cobb, Wally Funk, Jane Hart e outras pioneiras.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" },
+      { area: "Wally Funk", titulo: "A mais jovem candidata", desc: "Com apenas 23 anos, Wally Funk era instrutora de voo e se tornou uma das finalistas do programa, décadas antes de finalmente voar ao espaço em 2021.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" },
+      { area: "Audiências de 1962", titulo: "Congresso debate discriminação", desc: "Em julho de 1962, o Congresso dos EUA realizou audiências sobre a discriminação sexual no programa espacial, dois anos antes do Civil Rights Act de 1964.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" },
+      { area: "Sally Ride", titulo: "A primeira americana no espaço", desc: "Em 1983, Sally Ride tornou-se a primeira mulher americana a voar ao espaço, iniciando uma nova era para as mulheres na NASA.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" },
+      { area: "Eileen Collins", titulo: "Primeira mulher a comandar o ônibus espacial", desc: "Eileen Collins foi a primeira mulher a pilotar (1995) e a comandar (1999) um ônibus espacial. Em 2005, comandou a missão de retorno ao voo da NASA.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" },
+      { area: "Legado", titulo: "Inspiração para o LOVELACE", desc: "O programa Lovelace abriu caminho para futuras gerações. Hoje, o robô NAO e o projeto LOVELACE homenageiam essa luta por igualdade na ciência e na exploração espacial.", link: "https://www.nasa.gov/history/lovelaces-woman-in-space-program/" }
+    ],
+    musica: {
+      appUrl: "https://suno.com",
+      apiUrl: null // configure aqui se quiser usar a API
     }
-  });
+  };
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && panel.classList.contains('open')) {
-      panel.classList.remove('open');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.focus();
-    }
-  });
-}
-
-/* =====================================================================
-   QUIZ
-   ===================================================================== */
-const QUESTOES = [
-  { q:"No Brasil, o verão é mais quente que o inverno. Qual é a principal causa das estações do ano?",
-    o:["A distância da Terra ao Sol muda muito ao longo do ano.","A inclinação do eixo de rotação da Terra em relação ao plano da órbita.","As manchas solares aparecem somente no verão.","A Lua aproxima-se da Terra no verão."],
-    a:1, e:"A inclinação do eixo (cerca de 23,5°) faz com que cada hemisfério receba raios solares mais ou menos diretos ao longo do ano. A distância Terra–Sol varia pouco." },
-  { q:"As fases da Lua (nova, crescente, cheia, minguante) acontecem porque:",
-    o:["a sombra da Terra cobre partes diferentes da Lua todos os dias.","a Lua muda de tamanho ao longo do mês.","vemos partes diferentes da face iluminada da Lua conforme sua posição em relação ao Sol e à Terra.","as nuvens escondem parte da Lua."],
-    a:2, e:"A Lua sempre tem metade iluminada pelo Sol. Ao orbitar a Terra, vemos proporções diferentes dessa metade. A sombra da Terra só aparece nos eclipses lunares." },
-  { q:"Um eclipse solar ocorre quando:",
-    o:["A Terra fica entre o Sol e a Lua.","A Lua fica entre o Sol e a Terra, projetando sombra sobre uma região da Terra.","O Sol passa atrás de um planeta.","A Lua fica entre Marte e a Terra."],
-    a:1, e:"No eclipse solar a Lua (em fase de lua nova) se alinha entre o Sol e a Terra. No eclipse lunar é a Terra que fica entre o Sol e a Lua." },
-  { q:"Qual força mantém a Terra e os demais planetas em órbita ao redor do Sol?",
-    o:["Força magnética dos polos.","Força de atrito com o espaço.","Força gravitacional.","Força de empuxo."],
-    a:2, e:"A atração gravitacional do Sol, aliada ao movimento dos planetas, faz com que eles descrevam órbitas. Não existe atrito significativo no vácuo espacial." },
-  { q:"A luz do Sol leva cerca de 8 minutos para chegar à Terra. O que isso nos ensina sobre o que vemos no céu?",
-    o:["Que enxergamos o Sol como ele era alguns minutos atrás.","Que a luz é instantânea.","Que o Sol está a poucos quilômetros.","Que a luz viaja mais devagar que o som."],
-    a:0, e:"A luz tem velocidade finita (cerca de 300 mil km/s). Por isso vemos os astros como eram no passado, e para estrelas distantes essa diferença pode ser de anos." },
-  { q:"“Ano-luz” é uma unidade de:",
-    o:["tempo.","distância.","velocidade.","brilho."],
-    a:1, e:"Um ano-luz é a distância que a luz percorre em um ano no vácuo, aproximadamente 9,5 trilhões de quilômetros." },
-  { q:"Qual processo produz a energia das estrelas como o Sol?",
-    o:["Combustão do carbono como numa fogueira.","Fissão de urânio no núcleo.","Fusão nuclear de núcleos de hidrogênio, formando hélio.","Reações químicas entre oxigênio e hidrogênio."],
-    a:2, e:"No núcleo do Sol, altíssimas temperatura e pressão fundem núcleos de hidrogênio em hélio, liberando enorme quantidade de energia." },
-  { q:"As marés oceânicas são causadas principalmente:",
-    o:["pelos ventos fortes.","pela atração gravitacional da Lua (e também do Sol) sobre a água dos oceanos.","pela rotação do núcleo da Terra.","pelo derretimento das calotas polares."],
-    a:1, e:"A atração gravitacional da Lua, principal responsável, e do Sol deforma a camada de água, formando as marés. Quando Sol, Terra e Lua se alinham, as marés são mais intensas." },
-  { q:"Vênus é mais quente que Mercúrio, embora esteja mais longe do Sol. A melhor explicação é:",
-    o:["Vênus gira mais rápido que Mercúrio.","Vênus tem uma atmosfera densa, rica em gás carbônico, que causa intenso efeito estufa.","Vênus tem muitos oceanos que aquecem a superfície.","Vênus fica mais perto da Terra."],
-    a:1, e:"A atmosfera espessa de CO₂ em Vênus aprisiona calor, elevando a temperatura da superfície a mais de 400 °C. Isso ajuda a entender o efeito estufa também na Terra." },
-  { q:"Por que robôs, como os rovers enviados a Marte, são muito usados na exploração espacial?",
-    o:["Porque não precisam de energia.","Porque conseguem trabalhar em ambientes hostis e distantes, reduzindo riscos e custos em relação a missões tripuladas.","Porque sentem a temperatura como os humanos.","Porque substituem totalmente os cientistas."],
-    a:1, e:"Robôs suportam radiação, frio e longas viagens e coletam dados para cientistas na Terra. Eles ampliam a pesquisa, mas as decisões e análises continuam humanas." }
-];
-const FRASES_OK  = ["Acertou em cheio! 🚀","Órbita perfeita! 🌟","Isso aí, comandante!","Missão cumprida nesta questão! ✅"];
-const FRASES_BAD = ["Quase! Vamos entender juntos. 🔭","Sem problemas, até os astronautas treinam.","Boa tentativa! Veja a explicação."];
-
-let qi = 0, pontos = 0, respondeu = false;
-
-function renderQuiz(){
-  const box = $('#quizBox');
-  if(qi >= QUESTOES.length){
-    const melhor = Math.max(store.get('lovelace_best', 0), pontos);
-    store.set('lovelace_best', melhor);
-    const pct = Math.round(pontos / QUESTOES.length * 100);
-    const msg = pct >= 80 ? "Você é astronauta de nível ENEM!" : pct >= 50 ? "Boa viagem! Revise as vídeo-aulas e tente de novo." : "Vamos treinar mais: assista às vídeo-aulas e volte para a missão.";
-    box.innerHTML = `<div class="result">
-      <div class="big">${pontos}/${QUESTOES.length}</div>
-      <p><strong>${msg}</strong></p>
-      <p class="note">Melhor pontuação neste aparelho: ${melhor}/${QUESTOES.length}</p>
-      <div class="q-actions" style="justify-content:center">
-        <button class="btn" id="qRestart" type="button">🔁 Jogar de novo</button>
-        <a class="btn ghost" href="#musica">🎵 Criar música sobre o tema</a>
-      </div></div>`;
-    $('#qRestart').onclick = () => { qi = 0; pontos = 0; renderQuiz(); };
-    return;
+  /* ---------- Cards NAO ---------- */
+  function renderCardsNAO(){
+    const grid = $('#naoGrid'); if(!grid) return;
+    grid.innerHTML = CONFIG.cards.map(c => `
+      <div class="card nao-card">
+        <svg class="nao-icon" aria-hidden="true"><use href="#nao"/></svg>
+        <span class="nao-area">${esc(c.area)}</span>
+        <h3>${esc(c.titulo)}</h3>
+        <p>${esc(c.desc)}</p>
+        <a class="nao-link" href="${esc(c.link)}" target="_blank" rel="noopener">Ler no artigo da NASA ↗</a>
+      </div>
+    `).join('');
   }
-  const Q = QUESTOES[qi]; respondeu = false;
-  box.innerHTML = `
-    <div class="q-top"><span>Questão ${qi+1} de ${QUESTOES.length}</span><span>Pontos: ${pontos}</span></div>
-    <div class="bar" aria-hidden="true"><i style="width:${qi/QUESTOES.length*100}%"></i></div>
-    <p class="q-text" id="qText">${esc(Q.q)}</p>
-    <div class="opts" role="group" aria-labelledby="qText">
-      ${Q.o.map((t,i)=>`<button class="opt" type="button" data-i="${i}"><strong>${'ABCD'[i]})</strong> ${esc(t)}</button>`).join('')}
-    </div>
-    <div class="bubble" id="qBubble" role="status"></div>
-    <div class="q-actions">
-      <button class="btn ghost" id="qSpeak" type="button">🔊 Ouvir pergunta</button>
-      <button class="btn" id="qNext" type="button" hidden>Próxima ➜</button>
-    </div>`;
-  $$('.opt', box).forEach(b => b.onclick = () => responder(+b.dataset.i));
-  $('#qSpeak').onclick = () => falar(Q.q + ' ' + Q.o.map((t,i)=>'Alternativa ' + 'ABCD'[i] + '. ' + t).join(' '));
-  $('#qNext').onclick = () => { qi++; renderQuiz(); };
-}
-function responder(i){
-  if(respondeu) return; respondeu = true;
-  const Q = QUESTOES[qi], ok = i === Q.a;
-  if(ok) pontos++;
-  $$('.opt').forEach((b,k) => { b.disabled = true; if(k===Q.a) b.classList.add('correct'); else if(k===i) b.classList.add('wrong'); });
-  const frases = ok ? FRASES_OK : FRASES_BAD;
-  const b = $('#qBubble');
-  b.innerHTML = `<strong>${frases[Math.floor(Math.random()*frases.length)]}</strong><br>${esc(Q.e)}`;
-  b.classList.add('show');
-  const nx = $('#qNext'); nx.hidden = false; nx.textContent = qi === QUESTOES.length-1 ? 'Ver resultado ➜' : 'Próxima ➜';
-  nx.focus();
-}
 
-/* =====================================================================
-   MÚSICA COM IA
-   ===================================================================== */
-const TEMAS_MUSICA = {
-  "Estações do ano e inclinação do eixo da Terra": "A Terra tem o eixo inclinado cerca de 23,5 graus e por isso existem verão, outono, inverno e primavera",
-  "Fases da Lua": "A Lua tem fases nova, crescente, cheia e minguante conforme sua posição em relação ao Sol e à Terra",
-  "Sistema Solar": "Os oito planetas do Sistema Solar girando ao redor do Sol, de Mercúrio a Netuno",
-  "Gravidade e órbitas": "A gravidade mantém os planetas em órbita e causa as marés",
-  "Estrelas e fusão nuclear": "O Sol e as estrelas brilham porque fundem hidrogênio em hélio",
-  "Ano-luz e galáxias": "O ano-luz é uma unidade de distância e a Via Láctea é a nossa galáxia",
-  "Robôs na exploração espacial": "Robôs como o rover Perseverance exploram Marte e ajudam cientistas na Terra"
-};
-function montarPrompt(){
-  const tema = $('#mTema').value, estilo = $('#mEstilo').value, titulo = $('#mTitulo').value.trim() || 'Viagem com o AstroNAO';
-  $('#mPrompt').value =
+  /* ---------- Focus trap simples ---------- */
+  function trapFocus(panel){
+    const f = panel.querySelectorAll('a,button,input,select,textarea,[tabindex]:not([tabindex="-1"])');
+    if(!f.length) return;
+    const first = f[0], last = f[f.length-1];
+    panel.addEventListener('keydown', e => {
+      if(e.key !== 'Tab') return;
+      if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    });
+  }
+
+  /* ---------- Dashboard ---------- */
+  function initDashboard(){
+    const btn = $('#dashBtn'), panel = $('#dashPanel'); if(!btn || !panel) return;
+    trapFocus(panel);
+    btn.addEventListener('click', () => {
+      const open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      if(open) panel.querySelector('a')?.focus();
+    });
+    document.addEventListener('click', e => {
+      if(!panel.contains(e.target) && !btn.contains(e.target)){
+        panel.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && panel.classList.contains('open')){
+        panel.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.focus();
+      }
+    });
+  }
+
+  /* ---------- Quiz ---------- */
+  const QUESTOES = [
+    { q:"No Brasil, o verão é mais quente que o inverno. Qual é a principal causa das estações do ano?", o:["A distância da Terra ao Sol muda muito ao longo do ano.","A inclinação do eixo de rotação da Terra em relação ao plano da órbita.","As manchas solares aparecem somente no verão.","A Lua aproxima-se da Terra no verão."], a:1, e:"A inclinação do eixo (cerca de 23,5°) faz com que cada hemisfério receba raios solares mais ou menos diretos ao longo do ano." },
+    { q:"As fases da Lua (nova, crescente, cheia, minguante) acontecem porque:", o:["a sombra da Terra cobre partes diferentes da Lua todos os dias.","a Lua muda de tamanho ao longo do mês.","vemos partes diferentes da face iluminada da Lua conforme sua posição em relação ao Sol e à Terra.","as nuvens escondem parte da Lua."], a:2, e:"A Lua sempre tem metade iluminada pelo Sol. Ao orbitar a Terra, vemos proporções diferentes dessa metade." },
+    { q:"Um eclipse solar ocorre quando:", o:["A Terra fica entre o Sol e a Lua.","A Lua fica entre o Sol e a Terra, projetando sombra sobre uma região da Terra.","O Sol passa atrás de um planeta.","A Lua fica entre Marte e a Terra."], a:1, e:"No eclipse solar a Lua (em fase de lua nova) se alinha entre o Sol e a Terra." },
+    { q:"Qual força mantém a Terra e os demais planetas em órbita ao redor do Sol?", o:["Força magnética dos polos.","Força de atrito com o espaço.","Força gravitacional.","Força de empuxo."], a:2, e:"A atração gravitacional do Sol, aliada ao movimento dos planetas, faz com que eles descrevam órbitas." },
+    { q:"A luz do Sol leva cerca de 8 minutos para chegar à Terra. O que isso nos ensina sobre o que vemos no céu?", o:["Que enxergamos o Sol como ele era alguns minutos atrás.","Que a luz é instantânea.","Que o Sol está a poucos quilômetros.","Que a luz viaja mais devagar que o som."], a:0, e:"A luz tem velocidade finita (cerca de 300 mil km/s). Por isso vemos os astros como eram no passado." },
+    { q:"“Ano-luz” é uma unidade de:", o:["tempo.","distância.","velocidade.","brilho."], a:1, e:"Um ano-luz é a distância que a luz percorre em um ano no vácuo, aproximadamente 9,5 trilhões de quilômetros." },
+    { q:"Qual processo produz a energia das estrelas como o Sol?", o:["Combustão do carbono como numa fogueira.","Fissão de urânio no núcleo.","Fusão nuclear de núcleos de hidrogênio, formando hélio.","Reações químicas entre oxigênio e hidrogênio."], a:2, e:"No núcleo do Sol, altíssimas temperatura e pressão fundem núcleos de hidrogênio em hélio, liberando energia." },
+    { q:"As marés oceânicas são causadas principalmente:", o:["pelos ventos fortes.","pela atração gravitacional da Lua (e também do Sol) sobre a água dos oceanos.","pela rotação do núcleo da Terra.","pelo derretimento das calotas polares."], a:1, e:"A atração gravitacional da Lua, principal responsável, e do Sol deforma a camada de água, formando as marés." },
+    { q:"Vênus é mais quente que Mercúrio, embora esteja mais longe do Sol. A melhor explicação é:", o:["Vênus gira mais rápido que Mercúrio.","Vênus tem uma atmosfera densa, rica em gás carbônico, que causa intenso efeito estufa.","Vênus tem muitos oceanos que aquecem a superfície.","Vênus fica mais perto da Terra."], a:1, e:"A atmosfera espessa de CO₂ em Vênus aprisiona calor, elevando a temperatura da superfície a mais de 400 °C." },
+    { q:"Por que robôs, como os rovers enviados a Marte, são muito usados na exploração espacial?", o:["Porque não precisam de energia.","Porque conseguem trabalhar em ambientes hostis e distantes, reduzindo riscos e custos em relação a missões tripuladas.","Porque sentem a temperatura como os humanos.","Porque substituem totalmente os cientistas."], a:1, e:"Robôs suportam radiação, frio e longas viagens e coletam dados para cientistas na Terra." }
+  ];
+  const FRASES_OK  = ["Acertou em cheio! 🚀","Órbita perfeita! 🌟","Isso aí, comandante!","Missão cumprida nesta questão! ✅"];
+  const FRASES_BAD = ["Quase! Vamos entender juntos. 🔭","Sem problemas, até os astronautas treinam.","Boa tentativa! Veja a explicação."];
+  let qi = 0, pontos = 0, respondeu = false;
+
+  function renderQuiz(){
+    const box = $('#quizBox'); if(!box) return;
+    if(qi >= QUESTOES.length){
+      const melhor = Math.max(store.get('lovelace_best', 0), pontos);
+      store.set('lovelace_best', melhor);
+      const pct = Math.round(pontos / QUESTOES.length * 100);
+      const msg = pct >= 80 ? "Você é astronauta de nível ENEM!" : pct >= 50 ? "Boa viagem! Revise e tente de novo." : "Vamos treinar mais e voltar para a missão.";
+      box.innerHTML = `<div class="result">
+        <div class="big">${pontos}/${QUESTOES.length}</div>
+        <p><strong>${msg}</strong></p>
+        <p class="note">Melhor pontuação neste aparelho: ${melhor}/${QUESTOES.length}</p>
+        <div class="q-actions" style="justify-content:center">
+          <button class="btn" id="qRestart" type="button">🔁 Jogar de novo</button>
+        </div></div>`;
+      $('#qRestart').onclick = () => { qi = 0; pontos = 0; renderQuiz(); };
+      return;
+    }
+    const Q = QUESTOES[qi]; respondeu = false;
+    box.innerHTML = `
+      <div class="q-top"><span>Questão ${qi+1} de ${QUESTOES.length}</span><span>Pontos: ${pontos}</span></div>
+      <div class="bar" aria-hidden="true"><i style="width:${qi/QUESTOES.length*100}%"></i></div>
+      <p class="q-text" id="qText">${esc(Q.q)}</p>
+      <div class="opts" role="group" aria-labelledby="qText">
+        ${Q.o.map((t,i)=>`<button class="opt" type="button" data-i="${i}"><strong>${'ABCD'[i]})</strong> ${esc(t)}</button>`).join('')}
+      </div>
+      <div class="bubble" id="qBubble" role="status"></div>
+      <div class="q-actions">
+        <button class="btn ghost" id="qSpeak" type="button">🔊 Ouvir pergunta</button>
+        <button class="btn" id="qNext" type="button" hidden>Próxima ➜</button>
+      </div>`;
+    $$('.opt', box).forEach(b => b.onclick = () => responder(+b.dataset.i));
+    $('#qSpeak').onclick = () => falar(Q.q + ' ' + Q.o.map((t,i)=>'Alternativa ' + 'ABCD'[i] + '. ' + t).join(' '));
+    $('#qNext').onclick = () => { qi++; renderQuiz(); };
+  }
+  function responder(i){
+    if(respondeu) return; respondeu = true;
+    const Q = QUESTOES[qi], ok = i === Q.a;
+    if(ok) pontos++;
+    $$('.opt').forEach((b,k) => { b.disabled = true; if(k===Q.a) b.classList.add('correct'); else if(k===i) b.classList.add('wrong'); });
+    const frases = ok ? FRASES_OK : FRASES_BAD;
+    const b = $('#qBubble');
+    b.innerHTML = `<strong>${frases[Math.floor(Math.random()*frases.length)]}</strong><br>${esc(Q.e)}`;
+    b.classList.add('show');
+    const nx = $('#qNext'); nx.hidden = false; nx.textContent = qi === QUESTOES.length-1 ? 'Ver resultado ➜' : 'Próxima ➜';
+    nx.focus();
+  }
+
+  /* ---------- Música ---------- */
+  const TEMAS_MUSICA = {
+    "Estações do ano e inclinação do eixo da Terra": "A Terra tem o eixo inclinado cerca de 23,5 graus e por isso existem verão, outono, inverno e primavera",
+    "Fases da Lua": "A Lua tem fases nova, crescente, cheia e minguante conforme sua posição em relação ao Sol e à Terra",
+    "Sistema Solar": "Os oito planetas do Sistema Solar girando ao redor do Sol, de Mercúrio a Netuno",
+    "Gravidade e órbitas": "A gravidade mantém os planetas em órbita e causa as marés",
+    "Estrelas e fusão nuclear": "O Sol e as estrelas brilham porque fundem hidrogênio em hélio",
+    "Ano-luz e galáxias": "O ano-luz é uma unidade de distância e a Via Láctea é a nossa galáxia",
+    "Robôs na exploração espacial": "Robôs como o rover Perseverance exploram Marte e ajudam cientistas na Terra"
+  };
+  function montarPrompt(){
+    const tema = $('#mTema').value, estilo = $('#mEstilo').value, titulo = $('#mTitulo').value.trim() || 'Viagem com o AstroNAO';
+    $('#mPrompt').value =
 `Título: ${titulo}
 Estilo: ${estilo}
 Idioma: português do Brasil
@@ -951,194 +703,323 @@ Tema: ${tema}.
 Conteúdo científico: ${TEMAS_MUSICA[tema]}.
 Personagem: o robô AstroNAO, guia curioso e simpático, que aparece no refrão.
 Pedido: escreva uma letra curta e fácil de memorizar, com 2 estrofes e um refrão repetível, com informações cientificamente corretas, linguagem simples e clima animado.`;
-}
-function initMusica(){
-  $('#mTema').innerHTML = Object.keys(TEMAS_MUSICA).map(t => `<option>${esc(t)}</option>`).join('');
-  $('#mGerar').onclick = montarPrompt;
-  $('#mTema').onchange = montarPrompt; $('#mEstilo').onchange = montarPrompt;
-  montarPrompt();
-  $('#mAbrir').href = CONFIG.musica.appUrl;
-  $('#mAbrir').addEventListener('click', () => { copiarPrompt(true); });
-  $('#mCopiar').onclick = () => copiarPrompt(false);
-  $('#mApi').onclick = enviarApi;
-}
-async function copiarPrompt(silencioso){
-  const txt = $('#mPrompt').value, st = $('#mStatus');
-  try{ await navigator.clipboard.writeText(txt); st.textContent = silencioso ? 'Pedido copiado. Cole no app de música.' : 'Pedido copiado!'; }
-  catch(e){ $('#mPrompt').select(); st.textContent = 'Selecionei o texto: use Ctrl+C para copiar.'; }
-}
-async function enviarApi(){
-  const st = $('#mStatus'), audio = $('#mAudio');
-  if(!CONFIG.musica.apiUrl){ st.textContent = 'API ainda não configurada. Use “Abrir app de música IA” ou preencha CONFIG.musica.apiUrl.'; return; }
-  st.textContent = 'Enviando para a IA… isso pode demorar.'; audio.hidden = true;
-  try{
-    const r = await fetch(CONFIG.musica.apiUrl, {
-      method:'POST', headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({ prompt:$('#mPrompt').value, titulo:$('#mTitulo').value, estilo:$('#mEstilo').value })
-    });
-    if(!r.ok) throw new Error('HTTP ' + r.status);
-    const d = await r.json();
-    if(d.audio_url){ audio.src = d.audio_url; audio.hidden = false; st.textContent = 'Música pronta! 🎶'; audio.play().catch(()=>{}); }
-    else{ st.textContent = 'A API respondeu, mas sem audio_url: ' + JSON.stringify(d).slice(0,160); }
-  }catch(err){ st.textContent = 'Não consegui falar com a API (' + err.message + ').'; }
-}
-
-/* =====================================================================
-   REDAÇÕES
-   ===================================================================== */
-const REDACOES = [
-  {
-    id:"r1", titulo:"Redação 1 · Ciência e tecnologia na escola",
-    tema:"A importância da astronomia e da robótica para a formação científica dos jovens brasileiros",
-    p:[
-      ["Introdução","No século XIX, Ada Lovelace imaginou que as máquinas poderiam ir além do cálculo e manipular símbolos, antecipando o que hoje chamamos de computação. No Brasil contemporâneo, porém, o acesso dos jovens a áreas como a astronomia e a robótica ainda é desigual, o que limita a formação científica e a construção de uma cultura científica ampla. Nesse contexto, personagens didáticos como o AstroNAO, robô-guia do projeto LOVELACE, mostram o potencial de aproximar o céu e a tecnologia da sala de aula, desde que esse acesso seja tratado como direito, e não como privilégio."],
-      ["Desenvolvimento 1","Em primeiro lugar, a astronomia funciona como porta de entrada para as Ciências da Natureza. Fenômenos como as estações do ano, as fases da Lua e as marés envolvem conceitos de física, química e biologia que parecem abstratos quando apresentados apenas em fórmulas. Ao observar o céu, o estudante relaciona teoria e cotidiano, o que favorece uma aprendizagem significativa. Nessa perspectiva, o astrônomo Carl Sagan defendia a popularização da ciência como ferramenta contra o pensamento mágico, pois o encantamento com o universo estimula a dúvida e a análise crítica."],
-      ["Desenvolvimento 2","Além disso, a robótica educativa amplia essa formação ao desenvolver raciocínio lógico, trabalho em equipe e resolução de problemas. A exploração espacial, que utiliza robôs como o rover Perseverance em Marte, demonstra que máquinas permitem alcançar ambientes hostis ao ser humano. Quando a escola reproduz esse processo em atividades práticas, o aluno deixa de ser mero espectador e passa a protagonizar a construção do conhecimento, o que dialoga com o artigo 205 da Constituição Federal, segundo o qual a educação deve visar ao pleno desenvolvimento da pessoa."],
-      ["Conclusão e proposta","Portanto, são necessárias medidas para democratizar esse acesso. Cabe ao Ministério da Educação, em parceria com as secretarias estaduais e municipais, ampliar o oferecimento de kits de robótica e de atividades de astronomia nas escolas públicas, por meio da formação continuada de professores e de parcerias com universidades, a fim de formar jovens críticos e preparados para o mundo científico. Essas ações podem ser acompanhadas por olimpíadas científicas, como a Olimpíada Brasileira de Astronomia e Astronáutica. Assim, o céu deixará de ser distante e o AstroNAO será símbolo de uma educação que une ciência e tecnologia."]
-    ]
-  },
-  {
-    id:"r2", titulo:"Redação 2 · Popularização da ciência espacial",
-    tema:"Desafios para a popularização da ciência espacial entre os jovens no Brasil",
-    p:[
-      ["Introdução","Em 2006, Marcos Pontes tornou-se o primeiro astronauta brasileiro a ir ao espaço, feito que simboliza a capacidade do país de participar da ciência espacial. Contudo, a distância entre esse marco e o cotidiano escolar permanece grande, uma vez que a astronomia ainda é vista como assunto restrito a poucos. Esse cenário é mantido tanto pela desigualdade de estrutura nas escolas quanto pela circulação de desinformação, fatores que precisam ser enfrentados para que o conhecimento do universo alcance todos."],
-      ["Desenvolvimento 1","Em primeiro lugar, a falta de infraestrutura limita o ensino de astronomia. Muitas escolas públicas não dispõem de laboratórios, de acesso estável à internet ou de professores com formação específica na área. Como consequência, conteúdos como gravitação e Sistema Solar ficam restritos ao livro didático, o que dificulta que o aluno perceba a aplicação desses conhecimentos. Dessa forma, a desigualdade de recursos transforma-se em desigualdade de oportunidades, contrariando o princípio constitucional de igualdade de condições para o acesso e a permanência na escola."],
-      ["Desenvolvimento 2","Ademais, a desinformação enfraquece a confiança na ciência. O negacionismo, como a ideia de que a Terra seria plana, ganha espaço nas redes sociais por meio de conteúdos simples e atraentes. Se, por um lado, esse ambiente digital é um risco, por outro pode ser um aliado: videoaulas, jogos e personagens como o AstroNAO, quando bem planejados, tornam a astronomia acessível e divertida. Cabe, portanto, ocupar o espaço digital com informação de qualidade."],
-      ["Conclusão e proposta","Em suma, é fundamental superar esses desafios. Para isso, o Ministério da Educação, em parceria com o Ministério da Ciência, Tecnologia e Inovação, deve criar um programa nacional de astronomia escolar, por meio de plataformas digitais gratuitas com videoaulas, jogos e atividades de observação do céu, além de formação para professores, com a finalidade de reduzir desigualdades e combater a desinformação. Dessa maneira, o interesse pelo cosmos poderá se tornar um caminho de cidadania e de futuro para os jovens brasileiros."]
-    ]
-  },
-  {
-    id:"r3", titulo:"Redação 3 · IA e robôs na educação",
-    tema:"Inteligência artificial e robôs na educação: caminhos para uma nova cultura científica",
-    p:[
-      ["Introdução","Para o educador Paulo Freire, a educação deve contribuir para a autonomia do sujeito. Na atualidade, a inteligência artificial e os robôs educacionais, como o AstroNAO do projeto LOVELACE, surgem como ferramentas capazes de ampliar essa autonomia ao tornar a astronomia e a robótica mais próximas dos estudantes. No entanto, o uso dessas tecnologias exige cuidado, pois pode tanto democratizar o saber quanto aprofundar desigualdades e estimular a dependência. Logo, é preciso discutir como incorporá-las de forma crítica à escola."],
-      ["Desenvolvimento 1","Em primeiro lugar, essas tecnologias favorecem a personalização do ensino e a acessibilidade. Um robô-guia pode propor desafios em diferentes níveis, explicar um conceito mais de uma vez e oferecer recursos como leitura em voz alta, fontes adaptadas e contraste ajustável, que auxiliam estudantes com dislexia ou outras necessidades. Dessa forma, a tecnologia contribui para que cada aluno aprenda no seu ritmo, o que reforça o direito à educação inclusiva."],
-      ["Desenvolvimento 2","Por outro lado, o uso acrítico da inteligência artificial traz riscos. O estudante que apenas copia respostas prontas deixa de desenvolver a argumentação e a capacidade de investigar, habilidades centrais tanto para a ciência quanto para a redação do ENEM. Além disso, nem todas as escolas têm acesso a equipamentos e à conexão necessários, o que pode ampliar a distância entre alunos de diferentes realidades. Assim, a tecnologia, sozinha, não garante uma nova cultura científica."],
-      ["Conclusão e proposta","Diante do exposto, as escolas, com apoio das secretarias de educação, devem incluir o uso consciente da inteligência artificial no currículo, por meio de oficinas em que professores e estudantes aprendam a verificar fontes, a citar o que consultam e a produzir textos próprios, utilizando robôs e aplicativos como apoio. Também cabe ao poder público garantir equipamentos e internet nas escolas públicas, com a finalidade de assegurar que o acesso à tecnologia seja igual para todos. Desse modo, o AstroNAO poderá ser um parceiro da aprendizagem, e não um substituto do pensamento."]
-    ]
   }
-];
+  function initMusica(){
+    if(!$('#mTema')) return;
+    $('#mTema').innerHTML = Object.keys(TEMAS_MUSICA).map(t => `<option>${esc(t)}</option>`).join('');
+    $('#mTema').onchange = montarPrompt;
+    $('#mEstilo').onchange = montarPrompt;
+    $('#mGerar').onclick = montarPrompt;
+    $('#mCopiar').onclick = async () => {
+      const st = $('#mStatus');
+      try{ await navigator.clipboard.writeText($('#mPrompt').value); st.textContent = 'Pedido copiado!'; }
+      catch(e){ $('#mPrompt').select(); st.textContent = 'Selecionei o texto: use Ctrl+C para copiar.'; }
+    };
+    $('#mAbrir').href = CONFIG.musica.appUrl;
+    $('#mAbrir').addEventListener('click', async () => {
+      try{ await navigator.clipboard.writeText($('#mPrompt').value); }catch(e){}
+    });
+    if(CONFIG.musica.apiUrl){
+      const api = $('#mApi');
+      api.hidden = false;
+      api.onclick = async () => {
+        const st = $('#mStatus'), audio = $('#mAudio');
+        st.textContent = 'Enviando para a IA… isso pode demorar.'; audio.hidden = true;
+        try{
+          const r = await fetch(CONFIG.musica.apiUrl, {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ prompt:$('#mPrompt').value, titulo:$('#mTitulo').value, estilo:$('#mEstilo').value })
+          });
+          if(!r.ok) throw new Error('HTTP ' + r.status);
+          const d = await r.json();
+          if(d.audio_url){ audio.src = d.audio_url; audio.hidden = false; st.textContent = 'Música pronta! 🎶'; audio.play().catch(()=>{}); }
+          else{ st.textContent = 'A API respondeu, mas sem audio_url.'; }
+        }catch(err){ st.textContent = 'Não consegui falar com a API (' + err.message + ').'; }
+      };
+    }
+    montarPrompt();
+  }
 
-let essayAtual = 0;
-function renderTabs(){
-  const tabs = $('#essayTabs');
-  tabs.innerHTML = REDACOES.map((r,i)=>`<button class="tab" role="tab" type="button" aria-selected="${i===essayAtual}" data-i="${i}">${esc(r.titulo)}</button>`).join('');
-  $$('.tab', tabs).forEach(b => b.onclick = () => { essayAtual = +b.dataset.i; renderTabs(); renderEssay(); });
-}
-function renderEssay(){
-  const r = REDACOES[essayAtual], v = $('#essayView');
-  v.classList.toggle('structure', $('#chkStruct').checked);
-  v.innerHTML = `<h3>${esc(r.titulo)}</h3><div class="theme"><strong>Tema:</strong> ${esc(r.tema)}</div>` +
-    r.p.map(([lab, txt]) => `<p data-label="${esc(lab)}">${esc(txt)}</p>`).join('');
-}
-function imprimirRedacao(){
-  const r = REDACOES[essayAtual], rotulos = $('#chkPrintStruct').checked;
-  const pa = $('#printArea');
-  pa.className = document.body.classList.contains('dys') ? 'dys' : '';
-  pa.innerHTML = `<h1>${esc(r.titulo.replace(/^Redação \d · /,''))}</h1>
-    <div class="sub">Tema: ${esc(r.tema)}<br>Redação modelo · Projeto LOVELACE · AstroNAO</div>` +
-    r.p.map(([lab, txt]) => (rotulos ? `<span class="lbl">${esc(lab.toUpperCase())}</span>` : '') + `<p>${esc(txt)}</p>`).join('') +
-    `<div class="foot">Texto de estudo. Use-o para observar a estrutura (introdução, dois argumentos e proposta de intervenção com agente, ação, meio, finalidade e detalhamento) e escreva a sua própria redação.</div>`;
-  window.print();
-}
-function imprimirPautada(){
-  const pa = $('#printArea');
-  pa.className = '';
-  pa.innerHTML = `<h1>Rascunho · Redação dissertativo-argumentativa</h1>
-    <div class="sub">Tema: ______________________________________________ · Nome: ________________________</div>` +
-    Array.from({length:30}, () => '<div class="line"></div>').join('');
-  window.print();
-}
-function initRedacoes(){
-  renderTabs(); renderEssay();
-  $('#chkStruct').onchange = renderEssay;
-  $('#btnPrint').onclick = imprimirRedacao;
-  $('#btnPrintLines').onclick = imprimirPautada;
-  $('#btnSpeak').onclick = () => { const r = REDACOES[essayAtual]; falar(r.tema + '. ' + r.p.map(x => x[1]).join(' ')); };
-}
+  /* ---------- Redações ---------- */
+  const REDACOES = [
+    { titulo:"1. A Herança do Programa Lovelace", tema:"O legado das pioneiras espaciais na luta pela igualdade de gênero na ciência",
+      p:[
+        ["Introdução","No início dos anos 1960, o Programa Lovelace testou 19 pilotos mulheres nos mesmos rigorosos exames físicos usados pela NASA, provando a capacidade feminina para a exploração espacial. Contudo, barreiras políticas impediram que essas mulheres voassem. Atualmente, essa herança ecoa como um lembrete de que a igualdade de gênero na ciência ainda requer esforços contínuos e políticas públicas efetivas."],
+        ["Desenvolvimento 1","Em primeiro lugar, o apagamento histórico dessas pioneiras contribui para o fomento do estereótipo de que a ciência é um campo masculino. A invisibilidade de figuras como Jerrie Cobb e Wally Funk nos livros didáticos afasta meninas das áreas STEM. Segundo o filósofo Paulo Freire, a educação deve ser libertadora, e isso inclui apresentar referências femininas para que jovens se sintam representadas."],
+        ["Desenvolvimento 2","Além disso, a desigualdade de gênero no setor tecnológico reflete-se no mercado de trabalho. Segundo a UNESCO, mulheres representam menos de 30% dos pesquisadores no mundo. A ausência de incentivos e a cultura de exclusão perpetuam essa disparidade. Projetos contemporâneos como o robô NAO v6 atuam como ferramentas pedagógicas para reverter esse cenário."],
+        ["Conclusão e proposta","Portanto, é imperativo resgatar e celebrar o legado do Programa Lovelace. Cabe ao Ministério da Educação, em parceria com as escolas, incluir a história das mulheres na ciência no currículo obrigatório, por meio de projetos interdisciplinares e feiras de robótica, com a finalidade de desconstruir estereótipos e inspirar futuras cientistas."]
+      ]
+    },
+    { titulo:"2. Robótica na Educação Brasileira", tema:"A importância da robótica educacional no desenvolvimento de jovens brasileiros",
+      p:[
+        ["Introdução","A robótica educacional transcende o aprendizado técnico, funcionando como um motor para o desenvolvimento cognitivo e social. No Brasil, projetos como o AstroNAO demonstram o potencial dessas tecnologias de aproximarem os alunos de conceitos complexos de forma lúdica. No entanto, a falta de investimento e infraestrutura ainda limita o acesso a essa ferramenta transformadora."],
+        ["Desenvolvimento 1","Primeiramente, a robótica estimula o raciocínio lógico e a resolução de problemas. Ao montar e programar um robô, o estudante é desafiado a pensar de forma estruturada, errar, corrigir e testar hipóteses, o que dialoga diretamente com o método científico. Esse processo fortalece a autonomia e a capacidade de trabalhar em equipe."],
+        ["Desenvolvimento 2","Entretanto, o acesso a essas tecnologias é desigual. Escolas públicas periféricas frequentemente carecem de laboratórios e internet de qualidade, enquanto instituições privadas investem pesado. Essa disparidade transforma a tecnologia em um fator de exclusão social, contrariando o Artigo 205 da Constituição Federal, que garante o pleno desenvolvimento da pessoa."],
+        ["Conclusão e proposta","Dessa forma, urge democratizar a robótica nas escolas. O Ministério da Educação deve criar um programa nacional de fomento à robótica, destinando verbas para a compra de kits e formação continuada de professores, por meio de parcerias com universidades públicas, para formar jovens criadores de tecnologia."]
+      ]
+    },
+    { titulo:"3. Mulheres na Ciência e Tecnologia", tema:"Desafios para a equidade de gênero nas carreiras científicas e tecnológicas no Brasil",
+      p:[
+        ["Introdução","A presença feminina na ciência e na tecnologia, embora crescente, ainda enfrenta barreiras estruturais e culturais. A trajetória do Programa Lovelace, que foi pioneiro em testar mulheres para o espaço, ilustra como o talento feminino foi historicamente subestimado. Na contemporaneidade, reverter esse quadro é essencial para o desenvolvimento econômico e social do país."],
+        ["Desenvolvimento 1","Em primeiro lugar, a cultura patriarcal e os vieses inconscientes afastam meninas das exatas desde a infância. Brinquedos, desenhos e até mesmo o ambiente escolar acabam direcionando meninas para áreas consideradas 'leves' e meninos para a lógica e a tecnologia."],
+        ["Desenvolvimento 2","Ademais, as mulheres que conseguem entrar no setor enfrentam o chamado 'teto de vidro', sendo menos promovidas a cargos de liderança e recebendo salários menores que os dos homens em funções equivalentes."],
+        ["Conclusão e proposta","Portanto, é fundamental promover a equidade de gênero no ecossistema científico. O governo, em parceria com o terceiro setor, deve criar bolsas exclusivas e programas de mentoria para mulheres em áreas STEM, além de campanhas de conscientização nas escolas."]
+      ]
+    },
+    { titulo:"4. O Uso da Inteligência Artificial na Educação", tema:"Impactos e desafios do uso da Inteligência Artificial no ambiente escolar",
+      p:[
+        ["Introdução","A ascensão da Inteligência Artificial (IA) tem transformado profundamente a sociedade, e na educação não é diferente. Ferramentas como tutores virtuais e geradores de texto oferecem novas possibilidades para o ensino personalizado. No entanto, o uso acrítico dessas tecnologias traz riscos para a formação do pensamento crítico dos estudantes."],
+        ["Desenvolvimento 1","Por um lado, a IA pode democratizar o acesso ao conhecimento. Alunos com dificuldades em determinada matéria podem usar assistentes digitais para revisar conteúdos no seu próprio ritmo. Robôs educacionais, como o AstroNAO, tornam o aprendizado de ciências mais atrativo e interativo."],
+        ["Desenvolvimento 2","Por outro lado, o uso indiscriminado da IA pode estimular a 'preguiça cognitiva'. O estudante que apenas copia respostas prontas deixa de exercitar a argumentação, a síntese e a pesquisa. Além disso, a desinformação e as alucinações das máquinas podem propagar erros históricos e científicos."],
+        ["Conclusão e proposta","Em suma, a IA deve ser aliada, não substituta, do educador. As secretarias de educação devem promover oficinas de letramento digital para alunos e professores, focando no uso ético e crítico das IAs."]
+      ]
+    },
+    { titulo:"5. A Exploração Espacial e o Brasil", tema:"A relevância do programa espacial para o desenvolvimento científico e tecnológico brasileiro",
+      p:[
+        ["Introdução","A exploração espacial deixou de ser uma disputa de poder entre superpotências para se tornar um campo vital para a inovação tecnológica. O Brasil, com sua vasta soberania territorial e vocação para a pesquisa, tem dado passos importantes, como a missão do astronauta Marcos Pontes. Contudo, o subfinanciamento limita o protagonismo nacional."],
+        ["Desenvolvimento 1","Em primeiro lugar, os investimentos em tecnologia aeroespacial geram uma cascata de inovações para o setor civil. Materiais mais resistentes, técnicas de comunicação e avanços na medicina são exemplos de tecnologias que saíram dos foguetes e chegaram ao dia a dia da população."],
+        ["Desenvolvimento 2","Entretanto, o setor sofre com a escassez de recursos e a fuga de cérebros. A Agência Espacial Brasileira (AEB) opera com orçamentos limitados, o que atrasa projetos como o Veículo Lançador de Satélites (VLS)."],
+        ["Conclusão e proposta","Diante disso, é fundamental priorizar o setor espacial. O Governo Federal e o Congresso Nacional devem aumentar o orçamento da AEB e criar parcerias público-privadas para o desenvolvimento de satélites e foguetes."]
+      ]
+    },
+    { titulo:"6. Desinformação Científica", tema:"O combate à desinformação e a importância do pensamento crítico na era digital",
+      p:[
+        ["Introdução","A popularização da internet democratizou o acesso à informação, mas também abriu portas para a disseminação em massa de desinformação. Mentiras sobre vacinas, a forma da Terra e mudanças climáticas encontram terreno fértil nas redes sociais. Nesse contexto, a educação e o estímulo ao pensamento crítico tornam-se ferramentas urgentes."],
+        ["Desenvolvimento 1","Primeiramente, o design das redes sociais favorece a propagação de notícias falsas. Algoritmos são programados para entregar o que prende a atenção, e conteúdos sensacionalistas têm maior engajamento que dados científicos frios."],
+        ["Desenvolvimento 2","Além disso, a deficiência no ensino de ciências e a interpretação de textos agravam o problema. O método científico, que ensina a questionar, observar evidências e validar hipóteses, deve ser a base da educação básica."],
+        ["Conclusão e proposta","Portanto, o combate à desinformação deve ser prioridade. As escolas e o Ministério da Educação devem inserir a checagem de fatos (fact-checking) e a educação midiática no currículo do Ensino Médio."]
+      ]
+    },
+    { titulo:"7. O legado de Ada Lovelace", tema:"A influência de Ada Lovelace e da computação no mundo contemporâneo",
+      p:[
+        ["Introdução","No século XIX, em uma era dominada por homens, Ada Lovelace imaginou que as máquinas poderiam ir além dos cálculos matemáticos e criar arte. Ela escreveu o primeiro algoritmo da história. Hoje, o projeto LOVELACE homenageia seu legado."],
+        ["Desenvolvimento 1","A contribuição de Lovelace vai além da técnica; foi uma revolução de pensamento. Ela entendeu que a máquina analítica poderia manipular símbolos e não apenas números. Essa visão visionária é a base da programação moderna."],
+        ["Desenvolvimento 2","Atualmente, a computação é onipresente. No projeto LOVELACE, a tecnologia é usada como ferramenta para o ensino de astronomia, música e redação. Contudo, o acesso à computação é desigual no Brasil."],
+        ["Conclusão e proposta","Portanto, o legado de Ada Lovelace deve ser lembrado como um chamado à ação. O Ministério das Comunicações, em parceria com as escolas, deve ampliar a oferta de internet gratuita e computadores nas regiões periféricas."]
+      ]
+    },
+    { titulo:"8. O uso de robôs humanoides", tema:"Os benefícios e desafios da interação humano-robô na educação infantil",
+      p:[
+        ["Introdução","A imagem de um robô interagindo com crianças, antes restrita à ficção científica, tornou-se realidade com o robô NAO v6. Sua capacidade de falar, ouvir e gesticular o torna uma ferramenta poderosa para o ensino. No entanto, é preciso olhar crítico sobre benefícios e implicações éticas."],
+        ["Desenvolvimento 1","Por um lado, os robôs humanoides são excelentes facilitadores do aprendizado. Crianças, especialmente as com autismo ou déficit de atenção, respondem bem a estímulos visuais e interativos. O NAO, ao ensinar astronomia de forma lúdica, captura a atenção e estimula a curiosidade."],
+        ["Desenvolvimento 2","Por outro lado, a substituição de professores por robôs é um risco. Nenhum algoritmo é capaz de captar a subjetividade de um aluno ou incentivar seu senso crítico da forma como um educador humano faz."],
+        ["Conclusão e proposta","Diante do exposto, o robô NAO v6 deve ser visto como um auxiliar do professor. As escolas devem investir na formação de professores para mediar essa interação."]
+      ]
+    },
+    { titulo:"9. Inclusão e diversidade na tecnologia", tema:"A urgência da diversidade no ecossistema de inovação brasileiro",
+      p:[
+        ["Introdução","O ecossistema de tecnologia, representado por polos como o Porto Digital no Recife, é hoje o motor da economia. No entanto, esse setor é marcado por uma grave falta de diversidade. A ausência de mulheres, negros e pessoas de baixa renda nas mesas de desenvolvimento cria produtos e algoritmos que não representam a sociedade."],
+        ["Desenvolvimento 1","A falta de diversidade nas empresas de tecnologia é fruto da desigualdade educacional. O acesso a cursos de programação e a computadores de qualidade é muito mais difícil nas periferias. Como resultado, as oportunidades ficam concentradas nas mãos de uma elite."],
+        ["Desenvolvimento 2","Por outro lado, a inclusão de grupos sub-representados é uma vantagem competitiva. Equipes diversas trazem perspectivas diferentes, o que resulta em inovação. Iniciativas como o programa Embarque Digital tentam preencher essa lacuna."],
+        ["Conclusão e proposta","Portanto, a diversidade deve ser tratada como uma prioridade. As empresas de tecnologia, em parceria com o poder público, devem criar programas de formação e inserção de pessoas de baixa renda no mercado."]
+      ]
+    },
+    { titulo:"10. Mulheres no espaço (Mercury 13)", tema:"A história das 'Mercury 13' e o combate à discriminação de gênero na exploração espacial",
+      p:[
+        ["Introdução","A corrida espacial é lembrada pelos nomes de Yuri Gagarin e Neil Armstrong. No entanto, a história escondeu a bravura das 13 mulheres que passaram nos testes do Programa Lovelace, nos anos 60. Conhecidas como 'Mercury 13', elas foram impedidas de voar por preconceito."],
+        ["Desenvolvimento 1","A exclusão das 'Mercury 13' foi baseada em argumentos falaciosos, como a ideia de que as mulheres não suportariam as condições do espaço. Essas justificativas refletem o machismo estrutural da sociedade da época."],
+        ["Desenvolvimento 2","A luta dessas mulheres abriu portas para o futuro. Foi apenas em 1983, com Sally Ride, que os EUA enviaram uma mulher ao espaço. Hoje, a presença feminina em missões espaciais é crescente, mas ainda não é igualitária."],
+        ["Conclusão e proposta","Portanto, a história das 'Mercury 13' precisa ser contada e celebrada. As escolas devem incluir o estudo dessas pioneiras nos currículos de história e ciências, por meio de projetos interdisciplinares."]
+      ]
+    }
+  ];
 
-/* =====================================================================
-   ACESSIBILIDADE
-   ===================================================================== */
-const A11Y_DEFAULT = { dys:false, size:100, ls:0, ws:0, lh:16, theme:'', ruler:false, reduce:false };
-let a11y = Object.assign({}, A11Y_DEFAULT, store.get('lovelace_a11y', {}));
+  let essayAtual = 0;
+  const TAB_ESCREVER = REDACOES.length;
 
-function aplicarA11y(){
-  const b = document.body;
-  b.classList.toggle('dys', a11y.dys);
-  b.classList.toggle('ruler-on', a11y.ruler);
-  b.classList.toggle('reduce', a11y.reduce);
-  ['theme-cream','theme-light','theme-contrast'].forEach(c => b.classList.remove(c));
-  if(a11y.theme) b.classList.add(a11y.theme);
-  const root = document.documentElement.style;
-  root.setProperty('--fs', a11y.size + '%');
-  root.setProperty('--ls', (a11y.ls/100) + 'em');
-  root.setProperty('--ws', (a11y.ws/100) + 'em');
-  root.setProperty('--lh', (a11y.lh/10));
-  $('#aDys').checked = a11y.dys; $('#aRuler').checked = a11y.ruler; $('#aReduce').checked = a11y.reduce;
-  $('#aSize').value = a11y.size; $('#oSize').textContent = a11y.size + '%';
-  $('#aLs').value = a11y.ls; $('#oLs').textContent = (a11y.ls/100).toFixed(2) + 'em';
-  $('#aWs').value = a11y.ws; $('#oWs').textContent = (a11y.ws/100).toFixed(2) + 'em';
-  $('#aLh').value = a11y.lh; $('#oLh').textContent = (a11y.lh/10).toFixed(1);
-  $('#aTheme').value = a11y.theme;
-  store.set('lovelace_a11y', a11y);
-}
-function initA11y(){
-  const btn = $('#a11yBtn'), panel = $('#a11yPanel');
-  btn.onclick = () => {
-    const open = panel.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open);
-  };
-  document.addEventListener('keydown', e => { if(e.key === 'Escape' && panel.classList.contains('open')){ panel.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.focus(); } });
-  $('#aDys').onchange    = e => { a11y.dys = e.target.checked; aplicarA11y(); };
-  $('#aSize').oninput    = e => { a11y.size = +e.target.value; aplicarA11y(); };
-  $('#aLs').oninput      = e => { a11y.ls = +e.target.value; aplicarA11y(); };
-  $('#aWs').oninput      = e => { a11y.ws = +e.target.value; aplicarA11y(); };
-  $('#aLh').oninput      = e => { a11y.lh = +e.target.value; aplicarA11y(); };
-  $('#aTheme').onchange  = e => { a11y.theme = e.target.value; aplicarA11y(); };
-  $('#aRuler').onchange  = e => { a11y.ruler = e.target.checked; aplicarA11y(); };
-  $('#aReduce').onchange = e => { a11y.reduce = e.target.checked; aplicarA11y(); };
-  $('#aReset').onclick   = () => { a11y = Object.assign({}, A11Y_DEFAULT); aplicarA11y(); };
-  $('#aStop').onclick    = pararVoz;
-  $('#aSpeak').onclick   = () => {
-    const sel = String(window.getSelection()).trim();
-    if(sel) falar(sel); else alert('Selecione um trecho do texto na página e clique em Ouvir.');
-  };
-  const ruler = $('#ruler');
-  const mover = y => { ruler.style.top = Math.max(0, y - 42) + 'px'; };
-  window.addEventListener('mousemove', e => { if(a11y.ruler) mover(e.clientY); });
-  window.addEventListener('touchmove', e => { if(a11y.ruler && e.touches[0]) mover(e.touches[0].clientY); }, {passive:true});
-  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !store.get('lovelace_a11y')) a11y.reduce = true;
-  aplicarA11y();
-}
+  function renderTabs(){
+    const tabs = $('#essayTabs'); if(!tabs) return;
+    let html = REDACOES.map((r,i)=>`<button class="tab" role="tab" type="button" aria-selected="${i===essayAtual}" data-i="${i}">${esc(r.titulo)}</button>`).join('');
+    html += `<button class="tab" role="tab" type="button" aria-selected="${essayAtual===TAB_ESCREVER}" data-i="${TAB_ESCREVER}" style="background:rgba(61,220,151,.2); border-color:var(--ok); color:var(--ok);">✍️ Escreva a sua</button>`;
+    tabs.innerHTML = html;
+    $$('.tab', tabs).forEach(b => b.onclick = () => { essayAtual = +b.dataset.i; renderTabs(); renderEssay(); });
+  }
 
-/* =====================================================================
-   INICIAR
-   ===================================================================== */
-document.addEventListener('DOMContentLoaded', () => {
-  renderCardsNAO();
-  initDashboard();
-  renderQuiz();
-  initMusica();
-  initRedacoes();
-  initA11y();
-});
+  function renderEssay(){
+    const v = $('#essayView'), w = $('#myEssayEditor'), lblStruct = $('#lblStruct');
+    if(!v || !w) return;
+
+    if(essayAtual === TAB_ESCREVER){
+      v.style.display = 'none'; w.style.display = 'block'; if(lblStruct) lblStruct.style.display = 'none';
+      const ce = $('#customEssay');
+      if(ce){ ce.value = store.get('lovelace_user_essay', ''); ce.oninput = e => store.setDebounced('lovelace_user_essay', e.target.value); }
+    } else {
+      v.style.display = 'block'; w.style.display = 'none'; if(lblStruct) lblStruct.style.display = 'inline-flex';
+      const r = REDACOES[essayAtual];
+      const chk = $('#chkStruct');
+      v.classList.toggle('structure', !!(chk && chk.checked));
+      v.innerHTML = `<h3>${esc(r.titulo)}</h3><div class="theme"><strong>Tema:</strong> ${esc(r.tema)}</div>` + r.p.map(([lab, txt]) => `<p data-label="${esc(lab)}">${esc(txt)}</p>`).join('');
+    }
+  }
+
+  function imprimirRedacao(){
+    const pa = $('#printArea'); if(!pa) return;
+    if(essayAtual === TAB_ESCREVER){
+      const texto = $('#customEssay').value || '(Nenhum texto escrito ainda)';
+      pa.innerHTML = `<h1>Minha Redação - Rascunho</h1><div class="sub">Projeto LOVELACE · Tema Livre</div><p>${esc(texto).replace(/\n/g, '<br>')}</p>`;
+    } else {
+      const r = REDACOES[essayAtual], rotulos = $('#chkPrintStruct').checked;
+      pa.innerHTML = `<h1>${esc(r.titulo)}</h1><div class="sub">Tema: ${esc(r.tema)}</div>` + r.p.map(([lab, txt]) => (rotulos ? `<span class="lbl">${esc(lab.toUpperCase())}</span>` : '') + `<p>${esc(txt)}</p>`).join('');
+    }
+    window.print();
+  }
+
+  function initRedacoes(){
+    renderTabs();
+    renderEssay();
+    $('#chkStruct') && ($('#chkStruct').onchange = renderEssay);
+    $('#btnPrint') && ($('#btnPrint').onclick = imprimirRedacao);
+    $('#btnPrintLines') && ($('#btnPrintLines').onclick = () => {
+      $('#printArea').innerHTML = `<h1>Rascunho</h1>` + Array.from({length:30},()=>'<div class="line"></div>').join('');
+      window.print();
+    });
+    $('#btnSpeak') && ($('#btnSpeak').onclick = () => {
+      if(essayAtual === TAB_ESCREVER){
+        window.LOVELACE.falar($('#customEssay').value);
+      } else {
+        const r = REDACOES[essayAtual];
+        window.LOVELACE.falar(r.tema + '. ' + r.p.map(x=>x[1]).join(' '));
+      }
+    });
+  }
+
+  /* ---------- Recorte social ---------- */
+  const STATS = [
+    { n: "2014", t: "Recife cria por decreto o programa Robótica na Escola, com uma frente de humanoides.", f: "Ciência & Educação (2023)", u: "https://doi.org/10.1590/1516-731320230005" },
+    { n: "1ª na América Latina", t: "a receber a nova geração do robô NAO, em 2019, na rede municipal.", f: "Diario de Pernambuco", u: "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2019/03/rede-municipal-de-ensino-do-recife-ganha-novo-laboratorio-de-tecnologi.html" },
+    { n: "≈ 4 mil", t: "estudantes da rede esperados no Festival de Programação e Robótica 2026.", f: "Folha de Pernambuco", u: "https://www.folhape.com.br/noticias/festival-de-robotica-reune-cerca-de-4-mil-estudantes-no-recife-expo/508405/" },
+    { n: "ODS 4 · 5 · 10", t: "eixos dos trabalhos apresentados no festival de 2026.", f: "Folha de Pernambuco", u: "https://www.folhape.com.br/noticias/festival-de-robotica-reune-cerca-de-4-mil-estudantes-no-recife-expo/508405/" }
+  ];
+  const MATERIAS = [
+    { veiculo: "Agência Brasil", data: "16 nov 2026", titulo: "Jovens com medida socioeducativa têm oficina de robótica no REC’n’Play", resumo: "Jovens mulheres em medida socioeducativa constroem robôs e competem entre si em uma oficina do festival do Porto Digital e do Sebrae.", autora: "Elaine Patricia Cruz", papel: "Repórter da Agência Brasil", url: "https://agenciabrasil.ebc.com.br/cultura/noticia/2026-11/jovens-com-medida-socioeducativa-tem-oficina-de-robotica-no-recnplay" },
+    { veiculo: "Porto Digital", data: "31 ago 2026", titulo: "Estudantes do Embarque Digital vencem hackathon durante Festival de Programação e Robótica", resumo: "Bolsistas do Embarque Digital venceram o hackathon HackEdu do festival, depois de uma formação em robótica da Residência Tecnológica em parceria com o CETEC.", autora: "Marjourie Corrêa", papel: "Porto Digital", url: "https://jornaldigital.recife.br/2026/08/31/estudantes-do-embarque-digital-vencem-hackathon-durante-festival-de-programacao-e-robotica/" },
+    { veiculo: "Diario de Pernambuco", data: "13 mar 2019", titulo: "Rede municipal de ensino do Recife ganha novo laboratório de tecnologia e inovação", resumo: "A cidade foi a primeira da América Latina a receber a nova geração do NAO: dez robôs chegaram à rede junto com um laboratório.", autora: "", papel: "", url: "https://www.diariodepernambuco.com.br/noticia/vidaurbana/2019/03/rede-municipal-de-ensino-do-recife-ganha-novo-laboratorio-de-tecnologi.html" },
+    { veiculo: "Folha de Pernambuco", data: "4 set 2024", titulo: "Festival de Programação e Robótica do Recife: confira a programação do evento", resumo: "O festival reuniu competições de robótica e um hackathon voltado a aplicações para o NAO, aberto a participantes do Embarque Digital e do Robótica na Escola.", autora: "", papel: "", url: "https://www.folhape.com.br/noticias/festival-de-programacao-e-robotica-do-recife/358615/" }
+  ];
+  function iniciais(nome){
+    const p = nome.trim().split(/\s+/);
+    return (p[0][0] + (p.length > 1 ? p[p.length - 1][0] : "")).toUpperCase();
+  }
+  function link(href, cls, txt){
+    const a = document.createElement('a');
+    if(cls) a.className = cls;
+    a.textContent = txt || '';
+    a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    return a;
+  }
+  function initRecorte(){
+    const stats = document.getElementById('rs-stats'); if(!stats) return;
+    STATS.forEach(s => {
+      const li = document.createElement('li'); li.className = 'rs-stat';
+      const b = document.createElement('b'); b.textContent = s.n; li.appendChild(b);
+      const sp = document.createElement('span'); sp.textContent = s.t; li.appendChild(sp);
+      li.appendChild(link(s.u, '', 'Fonte: ' + s.f));
+      stats.appendChild(li);
+    });
+    function card(m){
+      const c = document.createElement('article'); c.className = 'rs-card';
+      const meta = document.createElement('div'); meta.className = 'rs-meta';
+      const tag = document.createElement('span'); tag.className = 'rs-tag'; tag.textContent = m.veiculo; meta.appendChild(tag);
+      const t = document.createElement('time'); t.textContent = m.data; meta.appendChild(t);
+      c.appendChild(meta);
+      const h = document.createElement('h3'); h.appendChild(link(m.url, '', m.titulo)); c.appendChild(h);
+      const p = document.createElement('p'); p.textContent = m.resumo; c.appendChild(p);
+      const foot = document.createElement('div'); foot.className = 'rs-foot';
+      if(m.autora){
+        const by = document.createElement('div'); by.className = 'rs-by';
+        const av = document.createElement('span'); av.className = 'rs-avatar'; av.textContent = iniciais(m.autora); by.appendChild(av);
+        const info = document.createElement('div');
+        const s1 = document.createElement('small'); s1.textContent = 'Assinada por'; info.appendChild(s1);
+        const st = document.createElement('strong'); st.textContent = m.autora; info.appendChild(st);
+        if(m.papel){ const s2 = document.createElement('small'); s2.textContent = m.papel; info.appendChild(s2); }
+        by.appendChild(info); foot.appendChild(by);
+      }
+      foot.appendChild(link(m.url, 'rs-link', 'Ler a matéria ↗'));
+      c.appendChild(foot);
+      return c;
+    }
+    const a = document.getElementById('rs-assinadas'), o = document.getElementById('rs-outras');
+    MATERIAS.forEach(m => (m.autora ? a : o).appendChild(card(m)));
+  }
+
+  /* ---------- Acessibilidade ---------- */
+  const A11Y_DEFAULT = { dys:false, size:100, ls:0, ws:0, lh:16, theme:'', ruler:false, reduce:false };
+  let a11y = Object.assign({}, A11Y_DEFAULT, store.get('lovelace_a11y', {}));
+
+  function aplicarA11y(){
+    const b = document.body;
+    b.classList.toggle('dys', a11y.dys);
+    b.classList.toggle('ruler-on', a11y.ruler);
+    b.classList.toggle('reduce', a11y.reduce);
+    ['theme-cream','theme-light','theme-contrast'].forEach(c => b.classList.remove(c));
+    if(a11y.theme) b.classList.add(a11y.theme);
+    const root = document.documentElement.style;
+    root.setProperty('--fs', a11y.size + '%');
+    root.setProperty('--ls', (a11y.ls/100) + 'em');
+    root.setProperty('--ws', (a11y.ws/100) + 'em');
+    root.setProperty('--lh', (a11y.lh/10));
+    const $s = (id) => document.getElementById(id);
+    if($s('aDys')) $s('aDys').checked = a11y.dys;
+    if($s('aRuler')) $s('aRuler').checked = a11y.ruler;
+    if($s('aReduce')) $s('aReduce').checked = a11y.reduce;
+    if($s('aSize')) $s('aSize').value = a11y.size;
+    if($s('oSize')) $s('oSize').textContent = a11y.size + '%';
+    if($s('aLs')) $s('aLs').value = a11y.ls;
+    if($s('oLs')) $s('oLs').textContent = (a11y.ls/100).toFixed(2) + 'em';
+    if($s('aWs')) $s('aWs').value = a11y.ws;
+    if($s('oWs')) $s('oWs').textContent = (a11y.ws/100).toFixed(2) + 'em';
+    if($s('aLh')) $s('aLh').value = a11y.lh;
+    if($s('oLh')) $s('oLh').textContent = (a11y.lh/10).toFixed(1);
+    if($s('aTheme')) $s('aTheme').value = a11y.theme;
+    store.setDebounced('lovelace_a11y', a11y);
+  }
+  function initA11y(){
+    const btn = $('#a11yBtn'), panel = $('#a11yPanel'); if(!btn || !panel) return;
+    trapFocus(panel);
+    btn.onclick = () => {
+      const open = panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+      if(open) panel.querySelector('button,input,select')?.focus();
+    };
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape' && panel.classList.contains('open')){
+        panel.classList.remove('open'); btn.setAttribute('aria-expanded', false); btn.focus();
+      }
+    });
+    const bind = (id, ev, fn) => { const el = document.getElementById(id); if(el) el[ev] = fn; };
+    bind('aDys','onchange', e => { a11y.dys = e.target.checked; aplicarA11y(); });
+    bind('aSize','oninput', e => { a11y.size = +e.target.value; aplicarA11y(); });
+    bind('aLs','oninput', e => { a11y.ls = +e.target.value; aplicarA11y(); });
+    bind('aWs','oninput', e => { a11y.ws = +e.target.value; aplicarA11y(); });
+    bind('aLh','oninput', e => { a11y.lh = +e.target.value; aplicarA11y(); });
+    bind('aTheme','onchange', e => { a11y.theme = e.target.value; aplicarA11y(); });
+    bind('aRuler','onchange', e => { a11y.ruler = e.target.checked; aplicarA11y(); });
+    bind('aReduce','onchange', e => { a11y.reduce = e.target.checked; aplicarA11y(); });
+    bind('aReset','onclick', () => { a11y = Object.assign({}, A11Y_DEFAULT); aplicarA11y(); });
+    bind('aStop','onclick', pararVoz);
+    bind('aSpeak','onclick', () => {
+      const sel = String(window.getSelection()).trim();
+      if(sel) falar(sel); else alert('Selecione um trecho do texto na página e clique em Ouvir.');
+    });
+    const ruler = $('#ruler');
+    const mover = y => { ruler.style.top = Math.max(0, y - 42) + 'px'; };
+    window.addEventListener('mousemove', e => { if(a11y.ruler) mover(e.clientY); });
+    window.addEventListener('touchmove', e => { if(a11y.ruler && e.touches[0]) mover(e.touches[0].clientY); }, {passive:true});
+    if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !store.get('lovelace_a11y')) a11y.reduce = true;
+    aplicarA11y();
+  }
+
+  /* ---------- Iniciar ---------- */
+  document.addEventListener('DOMContentLoaded', () => {
+    renderCardsNAO();
+    initDashboard();
+    renderQuiz();
+    initMusica();
+    initRedacoes();
+    initRecorte();
+    initA11y();
+  });
+})();
 </script>
-
-    <!-- VLibras -->
-    <div vw class="enabled">
-      <div vw-access-button class="active"></div>
-      <div vw-plugin-wrapper>
-        <div class="vw-plugin-top-wrapper"></div>
-      </div>
-    </div>
-    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>
-      new window.VLibras.Widget({
-        rootPath: 'https://vlibras.gov.br/app',
-        position: 'L'
-      });
-    </script>
-
-  </body>
+</body>
 </html>
