@@ -45,6 +45,7 @@ body.theme-contrast{ --bg:#000; --bg2:#000; --card:#000; --card-b:#fff; --ink:#f
 html{font-size:var(--fs); scroll-behavior:smooth}
 body{
   margin:0; font-family:var(--font-body); color:var(--ink);
+   overflow-x:hidden;
   background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%) fixed;
   line-height:var(--lh); letter-spacing:var(--ls); word-spacing:var(--ws);
 }
@@ -70,38 +71,51 @@ nav.top .brand{ font-weight:800; letter-spacing:.12em; color:var(--ink); margin-
 
 /* ============ DASHBOARD ============ */
 #dashBtn{
-  position:fixed; top:16px; right:16px; z-index:100;
-  width:52px; height:52px; border-radius:14px; border:2px solid var(--card-b);
+  position:fixed;
+  top:max(12px, env(safe-area-inset-top, 0px));
+  right:max(12px, env(safe-area-inset-right, 0px));
+  z-index:100;
+  width:48px; height:48px;
+  border-radius:14px; border:2px solid var(--card-b);
   background:var(--card); backdrop-filter:blur(8px); cursor:pointer;
   display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px;
-  padding:0; transition:background .2s;
+  padding:0;
 }
-#dashBtn:hover{ background:rgba(255,255,255,.15); }
-#dashBtn span{ display:block; width:24px; height:3px; border-radius:2px; background:var(--ink); transition:transform .2s, opacity .2s; }
-#dashBtn[aria-expanded="true"] span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
-#dashBtn[aria-expanded="true"] span:nth-child(2){ opacity:0; }
-#dashBtn[aria-expanded="true"] span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
 
 #dashPanel{
-  position:fixed; top:78px; right:16px; z-index:99;
-  width:min(280px, calc(100vw - 32px));
+  position:fixed;
+  top:calc(env(safe-area-inset-top, 0px) + 68px);
+  right:max(12px, env(safe-area-inset-right, 0px));
+  z-index:99;
+  width:min(320px, calc(100dvw - 24px));
+  max-width:calc(100dvw - 24px);
+  max-height:calc(100dvh - 88px);
+  overflow-y:auto;
   background:var(--card); backdrop-filter:blur(16px);
-  border:1px solid var(--card-b); border-radius:20px;
-  padding:.8rem; display:none; flex-direction:column; gap:.3rem;
+  border:1px solid var(--card-b); border-radius:18px;
+  padding:.7rem;
+  display:none; flex-direction:column; gap:.25rem;
   box-shadow:0 20px 50px rgba(0,0,0,.5);
 }
-
 #dashPanel.open{ display:flex; }
 #dashPanel a{
-  display:block; padding:.7rem 1rem; border-radius:12px;
-  text-decoration:none; font-weight:600; font-size:.95rem;
-  color:var(--ink); background:transparent; border:0; text-align:left;
+  display:block;
+  padding:.75rem .9rem;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600; font-size:.95rem; line-height:1.35;
+  color:var(--ink); text-align:left;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  min-width:0;
   transition:background .15s;
 }
 #dashPanel a:hover{ background:rgba(139,92,246,.25); }
 #dashPanel .dash-title{
-  font-size:.72rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase;
-  color:var(--muted); padding:.4rem 1rem .2rem;
+  font-size:.7rem; font-weight:700; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--muted);
+  padding:.4rem .9rem .2rem;
 }
 
 /* ============ HERO ============ */
@@ -121,7 +135,7 @@ body.theme-contrast .hero{ background:#000; }
   animation:float 9s ease-in-out infinite;
 }
 .ring{
-  position:absolute; width:min(100vw,1750px); aspect-ratio:2/1; border-radius:50%;
+  position:absolute; width:100%; max-width:1750px; aspect-ratio:2/1; border-radius:50%;
   border:clamp(18px,3.2vw,46px) solid transparent;
   background:
     repeating-linear-gradient(90deg, rgba(255,255,255,.0) 0 4px, rgba(20,10,90,.25) 4px 6px) border-box,
@@ -205,18 +219,6 @@ body.theme-cream .tag, body.theme-light .tag{ background:#e3defa; color:#2c1f8a 
 .result .big{ font-size:3rem; font-weight:800; font-family:var(--font-title) }
 @media(max-width:640px){ .quiz{ grid-template-columns:1fr } .quiz .mascot{ display:flex; align-items:center; gap:.8rem; text-align:left } .quiz .mascot svg{ width:72px;height:72px } }
 
-/* Música */
-.music{ display:grid; gap:1.2rem; grid-template-columns:1fr 1fr; }
-@media(max-width:800px){ .music{ grid-template-columns:1fr } }
-label{ display:block; font-weight:600; margin:.7rem 0 .25rem; font-size:.95rem }
-select,input[type=text],input[type=range],textarea{
-  width:100%; font:inherit; padding:.7rem .8rem; border-radius:12px; border:2px solid var(--card-b); background:var(--card); color:var(--ink);
-}
-select option{ color:#111 }
-textarea{ min-height:170px; resize:vertical; }
-.note{ font-size:.85rem; color:var(--muted); }
-.status{ margin-top:.8rem; font-size:.95rem; min-height:1.4em }
-audio{ width:100%; margin-top:.8rem }
 
 /* Redações */
 .tabs{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1rem }
@@ -379,41 +381,6 @@ body.ruler-on #ruler{ display:block }
   </div>
 </section>
 
-<!-- MÚSICA -->
-<section class="block" id="musica" aria-labelledby="h-musica">
-  <h2 id="h-musica">🎵 Estúdio de música com IA</h2>
-  <p class="lead">Transforme um conceito de astronomia em música para memorizar melhor. Gere o pedido (prompt), copie e abra o app de música com IA.</p>
-  <div class="music">
-    <div class="card">
-      <label for="mTema">Conceito de astronomia</label>
-      <select id="mTema"></select>
-      <label for="mEstilo">Estilo musical</label>
-      <select id="mEstilo">
-        <option>forró pé de serra animado</option>
-        <option>funk consciente leve</option>
-        <option>rap educativo</option>
-        <option>pop eletrônico espacial</option>
-        <option>MPB suave</option>
-        <option>frevo moderno</option>
-        <option>lo-fi para estudar</option>
-      </select>
-      <label for="mTitulo">Título da música</label>
-      <input type="text" id="mTitulo" value="Viagem com o AstroNAO">
-      <div class="q-actions">
-        <button class="btn ghost" id="mCopiar" type="button">📋 Copiar</button>
-        <button class="btn ghost" id="mGerar" type="button">✨ Gerar prompt</button>
-      </div>
-    </div>
-    <div class="card">
-      <label for="mPrompt">Pedido para a IA (editável)</label>
-      <textarea id="mPrompt"></textarea>
-      <div class="q-actions">
-        <a class="btn" id="mAbrir" href="#" target="_blank" rel="noopener">🎧 Abrir app de música IA</a>
-        <button class="btn ghost" id="mApi" type="button" hidden>🎼 Gerar via API</button>
-      </div>
-      <p class="status" id="mStatus" role="status"></p>
-      <audio id="mAudio" controls hidden></audio>
-    </div>
   </div>
 </section>
 
