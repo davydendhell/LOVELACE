@@ -242,6 +242,25 @@ ul.clean{ padding-left:1.2rem; margin:.4rem 0 }
 
 footer{ text-align:center; padding:4rem 1rem 6rem; color:var(--muted); font-size:.9rem }
 
+/* ============ AJUSTE MOBILE PEQUENO ============ */
+@media (max-width: 380px){
+  #dashPanel{
+    width: calc(100dvw - 16px);
+    right: 8px;
+    padding: .55rem;
+    border-radius: 14px;
+  }
+  #dashPanel a{
+    padding: .7rem .75rem;
+    font-size: .9rem;
+  }
+  #dashBtn{
+    width: 44px; height: 44px;
+    right: 8px;
+    top: max(8px, env(safe-area-inset-top, 0px));
+  }
+}
+
 /* Acessibilidade */
 #a11yBtn{
   position:fixed; right:16px; bottom:16px; z-index:90; width:58px; height:58px; border-radius:50%; border:0; cursor:pointer;
@@ -433,7 +452,7 @@ body.ruler-on #ruler{ display:block }
     <div class="card"><h3>🔭 Prova de Ciências da Natureza</h3>
       <p>Questões sobre estações, fases da Lua, gravitação, energia das estrelas e efeito estufa aparecem em contextos cotidianos. Resolver o quiz acima treina esse tipo de raciocínio.</p></div>
     <div class="card"><h3>🧠 Dica de estudo</h3>
-      <p>Assista a uma vídeo-aula, faça o quiz, ouça a música e escreva um parágrafo seu. Repetir esse ciclo ajuda a fixar o conteúdo.</p>
+      <p>Repetir esse ciclo ajuda a fixar o conteúdo.</p>
       <a class="btn" href="espaco3d.html">🌌 Explorar o Sistema Solar 3D</a></div>
   </div>
 </section>
@@ -651,7 +670,7 @@ body.ruler-on #ruler{ display:block }
   }
 
   /* ---------- Música ---------- */
-  const TEMAS_MUSICA = {
+  const REDAÇÕES= {
     "Estações do ano e inclinação do eixo da Terra": "A Terra tem o eixo inclinado cerca de 23,5 graus e por isso existem verão, outono, inverno e primavera",
     "Fases da Lua": "A Lua tem fases nova, crescente, cheia e minguante conforme sua posição em relação ao Sol e à Terra",
     "Sistema Solar": "Os oito planetas do Sistema Solar girando ao redor do Sol, de Mercúrio a Netuno",
